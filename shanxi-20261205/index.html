@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潍坊山西自驾 · 12-05 — 12-11 ｜ 7天6晚 2026 · 插画版行程</title>
+<style>
+  :root {
+    --paper:#f6efe3; --ink:#3f3a33; --muted:#6B6355; --terracotta:#A6472A;
+    --teal:#3F6E67; --card:#fffaf1; --line:#d8cdb9; --sand:#efe4cf;
+    --terracotta-lite:#c46f4f;   /* decorative only: rules, bars, display type */
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--paper); color:var(--ink);
+    font-family:"Songti SC","Noto Serif SC",Georgia,serif; }
+  a { color:var(--teal); }
+  .mini { font-size:12px; color:var(--muted); line-height:1.7; }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.75;
+    stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.125em; }
+  :focus-visible { outline:3px solid var(--terracotta); outline-offset:3px; border-radius:4px; }
+  .mcard:focus-visible, .chips a:focus-visible { outline-offset:4px; }
+  .rownav { display:inline-flex; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; margin:-13px -8px -13px 0; color:var(--teal);
+    vertical-align:middle; }
+  .rownav .ic { width:14px; height:14px; }
+  .ic.warn { color:var(--terracotta); }
+  h2.sec .ic { width:22px; height:22px; color:var(--terracotta); margin-right:4px;
+    stroke-dasharray:100; stroke-dashoffset:100; }
+  h2.sec.in .ic { stroke-dashoffset:0;
+    transition:stroke-dashoffset 1.3s ease .15s; }
+
+  .progress { position:fixed; top:0; left:0; height:3px; width:100%;
+    background:var(--terracotta-lite); transform-origin:0 50%; transform:scaleX(0); z-index:50; }
+  @supports (animation-timeline: scroll()) {
+    .progress { animation:grow linear both; animation-timeline:scroll(root); }
+    @keyframes grow { to { transform:scaleX(1); } }
+  }
+
+  /* ---------- cover ---------- */
+  .cover { position:relative; min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column; }
+  .cover-art { position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center 78%; }
+  /* bottom scrim doubles as the menu strip's backing — it lives on the cover
+     (full width, never scrolls), NOT on the scrollable .menu, so there is no
+     seam where the first viewport-width of ::before used to end */
+  .cover::after { content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(246,239,227,0) 54%, rgba(246,239,227,.55) 80%,
+      rgba(246,239,227,.86) 93%, var(--paper) 100%);
+    pointer-events:none; }
+  /* the title lives in the TOP 40% of the cover — the bottom scrim never reached it */
+  .cover::before { content:""; position:absolute; inset:0 0 auto 0; height:58%; z-index:1;
+    pointer-events:none;
+    background:linear-gradient(180deg, rgba(246,239,227,.92) 0%, rgba(246,239,227,.74) 40%,
+      rgba(246,239,227,0) 100%); }
+  .cover-txt { position:relative; z-index:3; text-align:center;
+    padding-top:clamp(48px,14vh,140px); }
+  .eyebrow { font-size:clamp(12px,1.5vw,16px); letter-spacing:.5em; color:#8f3a22;
+    font-family:inherit; }
+  .cover-txt h1 { font-size:clamp(56px,10vw,124px); font-weight:700; letter-spacing:.14em;
+    margin:14px 0 10px; color:#8f3a22; text-indent:.14em; }
+  .en-title { font-size:clamp(11px,1.3vw,14px); letter-spacing:.46em; color:#33635c;
+    font-family:inherit; margin-bottom:10px; text-indent:.46em; }
+  .quote { font-size:clamp(11px,1.3vw,13px); color:#5a5248;
+    margin-bottom:14px; letter-spacing:.12em; }
+  .subtitle { font-size:clamp(12px,1.6vw,16px); color:#5a5248;
+    letter-spacing:.24em; }
+  .subtitle::before, .subtitle::after { content:"——"; color:var(--terracotta);
+    opacity:.6; margin:0 12px; }
+
+  .menu { position:relative; z-index:2; margin-top:auto; display:flex; gap:14px;
+    overflow-x:auto; padding:26px clamp(16px,4vw,56px) 84px;
+    scroll-snap-type:x proximity; scrollbar-width:none; }
+  .menu::-webkit-scrollbar { display:none; }
+  .mcard { flex:0 0 138px; scroll-snap-align:start;
+    background:none; border:0; border-radius:0; padding:10px 8px 8px;
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px;
+    text-decoration:none; color:var(--ink); box-shadow:none;
+    transition:transform .18s ease; }
+  .mcard:hover { transform:translateY(-6px) rotate(-.6deg); }
+  .mcard:hover img { filter:drop-shadow(0 12px 12px rgba(63,58,51,.45)); }
+  .mcard img { max-height:64px; max-width:86%;
+    filter:drop-shadow(0 6px 8px rgba(63,58,51,.4)); }
+  .mcard.feature { flex-basis:170px; }
+  .mcard.feature img { max-height:84px; }
+  .mcard.aux { justify-content:center; text-align:center; }
+  .m-day { font-size:10px; letter-spacing:.14em; color:var(--teal);
+    font-family:inherit; }
+  .m-city { font-size:14px; font-weight:700; position:relative; padding-bottom:6px; }
+  .m-city::after { content:""; position:absolute; left:50%; bottom:0; translate:-50% 0;
+    width:22px; border-bottom:2px solid var(--terracotta); }
+
+  .cue { position:absolute; bottom:24px; left:50%; translate:-50% 0; z-index:3;
+    width:36px; height:36px; border:1.6px solid var(--terracotta); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(253,246,233,.8); animation:bob 1.9s ease-in-out infinite; }
+  @keyframes bob { 50% { transform:translateY(7px); } }
+
+  /* ---------- sticky chips ---------- */
+  .chips { position:sticky; top:0; z-index:40; display:flex; gap:8px; overflow-x:auto;
+    scrollbar-width:none; padding:10px clamp(14px,3vw,28px);
+    background:rgba(246,239,227,.93); backdrop-filter:blur(5px);
+    border-bottom:1px solid var(--line); }
+  .chips::-webkit-scrollbar { display:none; }
+  /* tabbed page edges, the way a book indexes itself — no capsules */
+  .chips a { flex:0 0 auto; font-size:12px; padding:9px 14px; min-height:44px;
+    display:inline-flex; align-items:center; border:0;
+    border-bottom:2px solid transparent; color:var(--muted); text-decoration:none;
+    background:none; }
+  .chips a:hover { color:var(--ink); }
+  .chips a.active { color:var(--terracotta); font-weight:700;
+    border-bottom-color:var(--terracotta); background:none; }
+  .chip-home { color:var(--terracotta) !important; }
+
+  /* ---------- day sections ---------- */
+  section[id], h2[id] { scroll-margin-top:52px; }
+  .day { padding-bottom:30px; position:relative; overflow:hidden; }
+  .day-bg { position:absolute; z-index:0; top:clamp(230px,32%,360px);
+    max-width:clamp(300px,34vw,520px); max-height:460px; width:auto; height:auto;
+    opacity:.15; pointer-events:none; user-select:none; }
+  .day-bg.side-l { left:max(-40px, calc(50% - 800px)); rotate:-6deg; }
+  .day-bg.side-r { right:max(-40px, calc(50% - 800px)); rotate:6deg; }
+  .plate { position:relative; z-index:1; overflow:hidden;
+    border-top:1px dashed var(--line); border-bottom:1px dashed var(--line);
+    padding:36px clamp(18px,7vw,110px); display:flex; align-items:center;
+    gap:clamp(22px,4vw,44px); margin-bottom:30px; }
+  .tint1 .plate { background:rgba(196,111,79,.09); }
+  .tint2 .plate { background:rgba(109,154,148,.11); }
+  .tint3 .plate { background:rgba(214,177,96,.13); }
+  .tint0 .plate { background:var(--sand); }
+  .ghost { position:absolute; right:clamp(4px,3vw,44px); top:50%; translate:0 -50%;
+    font-size:clamp(96px,15vw,190px); font-weight:700; color:transparent;
+    -webkit-text-stroke:2.5px rgba(253,246,233,.9); paint-order:stroke;
+    font-family:inherit; pointer-events:none; }
+  @supports not (-webkit-text-stroke:1px black) {
+    .ghost { color:rgba(253,246,233,.55); }
+  }
+  /* the art is an object in the world, not a matted print in a frame */
+  .polaroid { flex:0 0 auto; background:none; padding:0; border:0; box-shadow:none; }
+  .polaroid img { display:block; max-height:132px; max-width:172px;
+    filter:drop-shadow(0 12px 12px rgba(63,58,51,.26)); }
+  .polaroid.t0 { rotate:2deg; }
+  .polaroid.t1 { rotate:-2deg; }
+  .day-no { font-size:11px; letter-spacing:.2em; color:var(--teal);
+    font-family:inherit; }
+  .theme { color:var(--terracotta); }
+  .plate-txt h2 { font-size:clamp(24px,3vw,32px); letter-spacing:.1em; margin:6px 0; }
+  .label { font-size:13.5px; color:var(--muted); max-width:34em; }
+  .sun { font-size:12px; color:var(--muted); }
+
+  .day-body { max-width:1120px; margin:0 auto; padding:0 clamp(16px,3vw,32px);
+    position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1fr) 15.5rem; column-gap:2.8rem; }
+  .tl, .margin-rail { min-width:0; }
+  .tl { position:relative; padding-left:20px; }
+  .tl::before { content:""; position:absolute; left:3px; top:10px; bottom:10px;
+    border-left:2px dashed var(--line); }
+  .tl-row { position:relative; display:flex; gap:14px; padding:8px 8px;
+    border-bottom:1px dashed rgba(216,205,185,.55); border-radius:0; }
+  .tl-row:last-of-type { border-bottom:none; }
+  .tl-row::before { content:""; position:absolute; left:-21px; top:15px; width:8px; height:8px;
+    border-radius:50%; background:var(--terracotta); border:2px solid var(--paper); }
+  .k-hop::before { background:var(--teal) !important; width:6px; height:6px; }
+  .k-meal::before { background:var(--sand) !important; border-color:var(--terracotta); }
+  .k-free::before { background:var(--line) !important; }
+  /* a book sets its times as marginalia: right-ranged, lining figures, no pill */
+  .tl-t { flex:0 0 104px; font-size:12.5px; font-weight:400; color:var(--terracotta);
+    text-align:right; padding-top:3px; letter-spacing:.02em;
+    font-variant-numeric:lining-nums tabular-nums; }
+  .tl-what { font-size:13.5px; line-height:1.8; flex:1 1 0; min-width:0;
+    overflow-wrap:anywhere; position:relative; padding-right:26px; }
+  .tl-what::after { content:""; position:absolute; right:0; top:4px; width:16px; height:16px;
+    background-repeat:no-repeat; background-size:contain; opacity:.75; }
+  .k-anchor .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010c0%204.993-5.539%2010.193-7.399%2011.799a1%201%200%200%201-1.202%200C9.539%2020.193%204%2014.993%204%2010a8%208%200%200%201%2016%200%22%20/%3E%0A%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22%20/%3E%3C/svg%3E"); }.k-meal .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%202v7c0%201.1.9%202%202%202h4a2%202%200%200%200%202-2V2%22%20/%3E%0A%20%20%3Cpath%20d%3D%22M7%202v20%22%20/%3E%0A%20%20%3Cpath%20d%3D%22M21%2015V2a5%205%200%200%200-5%205v6c0%201.1.9%202%202%202h3Zm0%200v7%22%20/%3E%3C/svg%3E"); }.k-hop .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%20/%3E%0A%20%20%3Cpath%20d%3D%22m12%205%207%207-7%207%22%20/%3E%3C/svg%3E"); }.k-free .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.985%2012.486a9%209%200%201%201-9.473-9.472c.405-.022.617.46.402.803a6%206%200%200%200%208.268%208.268c.344-.215.825-.004.803.401%22%20/%3E%3C/svg%3E"); }
+  .k-hop .tl-t { color:var(--teal); font-weight:400; }
+  .k-hop .tl-what { color:#5d7a75; font-size:12.5px; }
+  .k-meal { background:rgba(239,228,207,.6); }
+  .k-free .tl-what { color:var(--muted); font-style:italic; }
+  .est { font-size:9px; color:var(--muted); vertical-align:super; }
+  .price { color:var(--muted); font-size:12px; }
+  /* no pills in a book — annotations are bracketed, and the pinned one is
+     simply underscored in the accent ink */
+  /* an inline annotation wraps with the sentence it annotates */
+  .chip { display:inline; font-size:11.5px; color:var(--terracotta);
+    margin-left:6px; letter-spacing:.04em; }
+  .chip::before { content:"〔"; }
+  .chip::after { content:"〕"; }
+  .chip-filled { font-weight:700;
+    border-bottom:2px solid var(--terracotta); padding-bottom:1px; }
+  .hoplinks { margin-top:12px; font-size:12px; color:var(--muted); }
+  .hoplinks summary { cursor:pointer; list-style:none; display:flex;
+    align-items:center; gap:10px; padding:10px 0 0; border:0;
+    border-top:1px solid var(--line); user-select:none; min-height:44px; }
+  .hoplinks summary::after { content:""; flex:1 1 auto; height:1px;
+    background:var(--line); }
+  .hoplinks summary::-webkit-details-marker { display:none; }
+  .hoplinks .chev { transition:transform .25s ease; }
+  .hoplinks[open] .chev { transform:rotate(180deg); }
+  .hop-btns { padding-top:8px; }
+  .map-embed { margin-top:10px; border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; background:var(--sand); }
+  .map-embed iframe { display:block; width:100%; height:320px; border:0; }
+  .map-embed .map-img { display:block; width:100%; height:auto; border:0; }
+  .map-ph { padding:20px; font-size:12px; color:var(--muted); text-align:center; }
+  .hoplinks a { display:inline-flex; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; padding:0 8px; margin:2px; text-decoration:none;
+    border:0; border-bottom:1px solid var(--teal); }
+  .hoplinks a::before { content:"["; opacity:.5; margin-right:1px; }
+  .hoplinks a::after { content:"]"; opacity:.5; margin-left:1px; }
+
+  .margin-rail { display:flex; flex-direction:column; gap:14px; align-content:start; }
+  .note-card { position:relative; background:var(--card); border:1px solid var(--line);
+    border-radius:3px; padding:14px 13px 11px; font-size:12px; color:var(--muted);
+    line-height:1.75; rotate:.6deg;
+    box-shadow:0 8px 18px -12px rgba(63,58,51,.4); }
+  .note-card:nth-child(even) { rotate:-.6deg; background:#fbf6ea; }
+  .note-card:nth-child(3n) { background:rgba(109,154,148,.08); }
+  .note-card::before { content:""; position:absolute; top:-7px; left:50%; translate:-50% 0;
+    width:44px; height:14px; background:rgba(109,154,148,.35); rotate:-2deg; }
+  .note-card b { color:var(--ink); font-size:12.5px; display:inline-block;
+    border-bottom:2px solid rgba(196,111,79,.5); padding-bottom:2px; margin-bottom:4px; }
+  .note-card p { margin-top:4px; }
+
+  /* ---------- appendix ---------- */
+  .appendix { max-width:900px; margin:0 auto; padding:0 clamp(16px,3vw,32px); }
+  .appendix.wide { max-width:1120px; }
+  h2.sec { margin:56px 0 16px; font-size:20px; letter-spacing:.12em;
+    border-left:4px solid var(--terracotta); padding-left:12px; }
+  .leg { padding:9px 0; border-bottom:1px dashed var(--line); font-size:13.5px; }
+  .hotel { background:none; border:0; border-top:2px solid var(--terracotta);
+    border-radius:0; padding:14px 0 0; margin-top:22px; }
+  .hotel h3 { font-size:15px; margin-bottom:4px; }
+  .hotel ul { margin:8px 0 0 18px; font-size:13px; }
+  /* ledger, not card: ink on paper, hairline rules, flush with the heading */
+  table { width:100%; border-collapse:collapse; font-size:13px; background:none; }
+  th,td { border:0; border-bottom:1px solid var(--line); padding:10px 20px 10px 0;
+    text-align:left; vertical-align:top; line-height:1.65;
+    font-variant-numeric:tabular-nums; }
+  th:last-child, td:last-child { padding-right:0; }
+  th { background:none; border-bottom:2px solid var(--terracotta);
+    font-size:11px; font-weight:700; letter-spacing:.18em; color:var(--muted);
+    padding-bottom:8px; }
+  table.budget th:nth-child(1) { width:37%; }
+  table.budget th:nth-child(2) { width:31%; }
+  table.budget td:nth-child(2) { color:#7a4530; }
+  /* accounting close: single rule above, double rule below — no tinted block */
+  tr.total td { background:none; font-weight:700; font-size:13.5px;
+    border-top:2px solid var(--terracotta);
+    border-bottom:4px double var(--terracotta); padding:12px 20px 11px 0; }
+  ol { margin-left:20px; font-size:13.5px; }
+  ol li { margin-top:10px; line-height:1.7; }
+  ul.warn { margin-left:20px; font-size:13px; color:#8a5a3c; }
+  ul.warn li { margin-top:6px; line-height:1.7; }
+  .brief-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+    column-gap:2.8rem; row-gap:30px; }
+  .brief-card { background:none; border:0; border-top:2px solid var(--terracotta);
+    border-radius:0; padding:12px 0 0; }
+  .brief-card h3 { font-size:14px; margin-bottom:6px; color:var(--terracotta); }
+  .brief-card p { font-size:12.5px; line-height:1.8; color:var(--muted); }
+  details { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  details summary { cursor:pointer; }
+  details p { padding:6px 2px 2px 14px; line-height:1.8; }
+
+  /* ---------- export actions ---------- */
+  /* still the 〔…〕annotation voice of the page — no capsule, no button
+     chrome, same serif, same 12px. What makes it findable is the theme's own
+     printing: a gold tint block laid under the note like a highlighter pass
+     that ran out of ink at both ends, with the terracotta plate deliberately
+     mis-registered a hair below it. Hover deepens the ink and pulls the two
+     plates into register. It rides in normal flow at the end of the day
+     block — never over the plate, where it used to sit inside the .ghost. */
+  .xrow { max-width:1120px; margin:12px auto 0; padding:0 clamp(16px,3vw,32px);
+    display:flex; justify-content:flex-end; position:relative; z-index:2; }
+  .xrow.narrow { max-width:900px; }
+  .xbtn { position:relative; isolation:isolate;
+    display:inline-flex; align-items:center; min-height:44px;
+    background:none; border:0; border-radius:0; padding:0 13px;
+    font-family:inherit; font-size:12px; letter-spacing:.1em;
+    color:#7A3418; cursor:pointer; text-decoration:none; }
+  /* the highlighter pass — a swipe, not a chip: the clip-path wedge keeps the
+     ends slanted and the top edge un-level, and the ink runs out at both ends */
+  .xbtn::before { content:""; position:absolute; z-index:-1; left:0; right:0;
+    top:50%; height:1.95em; translate:0 -50%; rotate:-.9deg;
+    background:linear-gradient(97deg, rgba(214,177,96,0) 0%, rgba(214,177,96,.74) 6%,
+      rgba(220,187,114,.5) 48%, rgba(212,173,88,.76) 90%, rgba(214,177,96,.04) 100%);
+    clip-path:polygon(1.2% 14%, 99.2% 3%, 98.4% 90%, .6% 99%);
+    transition:background .22s ease, rotate .22s ease; }
+  /* the terracotta plate, printed off-register under the gold one */
+  .xbtn::after { content:""; position:absolute; z-index:-2; left:3px; right:-3px;
+    top:50%; height:1.95em; translate:0 calc(-50% + 3.5px); rotate:-.9deg;
+    background:rgba(166,71,42,.22);
+    clip-path:polygon(1.2% 14%, 99.2% 3%, 98.4% 90%, .6% 99%);
+    transition:background .22s ease, translate .28s ease, rotate .22s ease; }
+  /* hover deepens the ink and pulls the two plates into register */
+  .xbtn:hover::before, .xbtn:focus-visible::before { rotate:0deg;
+    background:linear-gradient(97deg, rgba(214,177,96,.08) 0%, rgba(213,170,74,.92) 6%,
+      rgba(223,190,116,.72) 48%, rgba(211,168,72,.94) 90%, rgba(214,177,96,.1) 100%); }
+  .xbtn:hover::after, .xbtn:focus-visible::after { rotate:0deg;
+    translate:0 calc(-50% + 1.5px); background:rgba(166,71,42,.34); }
+  .backmatter { position:relative; max-width:1120px; margin:0 auto; }
+  .chips a.xbtn-page { margin-left:auto; border-bottom:0; color:#7A3418;
+    padding:0 11px; min-width:44px; }
+
+  .endcap { text-align:center; margin:64px auto 8px; max-width:640px; padding:0 18px; }
+  .endcap img { max-height:150px; filter:drop-shadow(0 8px 8px rgba(63,58,51,.18)); }
+  .endcap p { font-size:15px; color:var(--ink); margin-top:14px; rotate:-1.5deg; }
+  .endcap .fine { font-size:12px; color:var(--muted); rotate:none; margin-top:8px; }
+  footer { margin:40px auto 60px; max-width:760px; font-size:11.5px; color:var(--muted);
+    text-align:center; font-family:inherit; line-height:2;
+    padding:0 18px; }
+
+  .js .reveal { opacity:0; transform:translateY(18px); filter:blur(2.5px);
+    transition:opacity .6s ease, transform .6s ease, filter .7s ease; }
+  .reveal.in { opacity:1; transform:none; filter:none; }
+  @media (prefers-reduced-motion:reduce) {
+    .reveal { opacity:1; transform:none; filter:none; transition:none; }
+    h2.sec .ic { stroke-dashoffset:0; transition:none; }
+    .cue { animation:none; }
+    html { scroll-behavior:auto; }
+  }
+
+  @media (max-width:1023px) {
+    .day-bg { display:block; position:relative; inset:auto; width:100%;
+      max-width:none; max-height:190px; object-fit:cover; opacity:.5; rotate:none;
+      margin:0 0 -22px; -webkit-mask-image:linear-gradient(180deg,#000 52%,transparent);
+      mask-image:linear-gradient(180deg,#000 52%,transparent); }
+  }
+  @media (max-width:1199px) {
+    .day-body { grid-template-columns:minmax(0,1fr); }
+    .margin-rail { flex-direction:row; flex-wrap:wrap; margin-top:16px; }
+    .note-card { flex:1 1 240px; rotate:0deg !important; }
+  }
+  @media (max-width:760px) {
+    .cover-txt { padding-top:16vh; }
+    .subtitle::before, .subtitle::after { display:none; }
+    .subtitle { letter-spacing:.14em; }
+    .plate { flex-direction:column; text-align:center; gap:16px; padding:28px 18px; }
+    .label { max-width:none; }
+    .ghost { font-size:100px; right:4px; }
+    .tl-row { flex-direction:row; gap:10px; padding:10px 4px; }
+    .tl-t { flex:0 0 58px; font-size:11px; padding-top:3px; }
+    .tl-what { padding-right:0; }
+    .tl-what::after { display:none; }
+    .brief-grid { grid-template-columns:1fr; }
+  }
+
+  @media print {
+    .progress, .cue, .chips, .day-bg, .hoplinks, .xbtn, .xrow { display:none; }
+    h2.sec .ic { stroke-dashoffset:0; }
+    .reveal { filter:none; }
+    .cover { min-height:auto; }
+    .cover-art { position:static; height:200px; width:100%; }
+    .cover::after, .cover::before { display:none; }
+    .menu { display:none; }
+    .reveal { opacity:1; transform:none; }
+    .day { break-inside:avoid-page; }
+    .plate { background:none !important; }
+    .chip-filled { color:var(--ink); background:none; border:1px solid var(--terracotta); }
+    .reveal { opacity:1; transform:none; filter:none; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<div class="folio">
+<header class="cover" id="top">
+  <img class="cover-art" src="assets/img_01.webp" alt="">
+  <div class="cover-txt">
+    <span class="eyebrow">潍坊山西自驾 · 12-05 — 12-11 ｜ 7天6晚 · 2026年12月5日 周六 — 12月11日 周五</span>
+    <h1>晋韵七日行</h1>
+    <p class="en-title">The Ancient Road of Shanxi</p>
+    <p class="subtitle">2026年12月5日—12月11日 · 7天 · 一家3口 · 领克01四驱</p>
+  </div>
+  <nav class="menu" aria-label="行程目录"><a class="mcard" href="#d1"><img src="assets/img_02.webp" alt=""><span class="m-day">第1天 · 12.05</span><span class="m-city">浑源古城</span></a><a class="mcard" href="#d2"><img src="assets/img_03.webp" alt=""><span class="m-day">第2天 · 12.06</span><span class="m-city">大同古城</span></a><a class="mcard" href="#d3"><img src="assets/img_02.webp" alt=""><span class="m-day">第3天 · 12.07</span><span class="m-city">大同古城</span></a><a class="mcard" href="#d4"><img src="assets/img_04.webp" alt=""><span class="m-day">第4天 · 12.08</span><span class="m-city">太原</span></a><a class="mcard" href="#d5"><img src="assets/img_05.webp" alt=""><span class="m-day">第5天 · 12.09</span><span class="m-city">平遥古城</span></a><a class="mcard" href="#d6"><img src="assets/img_03.webp" alt=""><span class="m-day">第6天 · 12.10</span><span class="m-city">平遥古城</span></a><a class="mcard" href="#d7"><img src="assets/img_02.webp" alt=""><span class="m-day">第7天 · 12.11</span><span class="m-city">返回潍坊</span></a><a class="mcard aux" href="#legs"><span class="m-day">附录</span><span class="m-city">航段 · 住宿<br>预算 · 清单</span></a></nav>
+  <a class="cue no-export" href="#d1" aria-label="下滑查看行程"><svg width="18" height="10" viewBox="0 0 22 12" fill="none"><path d="M2 2 L11 10 L20 2" stroke="#c46f4f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</header>
+
+<nav class="chips no-export" id="chipbar"><a href="#top" class="chip-home">☰</a><a href="#d1" data-spy="d1">第1天</a><a href="#d2" data-spy="d2">第2天</a><a href="#d3" data-spy="d3">第3天</a><a href="#d4" data-spy="d4">第4天</a><a href="#d5" data-spy="d5">第5天</a><a href="#d6" data-spy="d6">第6天</a><a href="#d7" data-spy="d7">第7天</a><a href="#legs" data-spy="legs">附录</a><a href="#" class="xbtn xbtn-page no-export" data-x-page title="把整卷行程拼成一张长图,可发朋友圈">〔生成长图〕</a></nav>
+
+<main>
+<div style="max-width:900px;margin:20px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:8px 0">🗺 全程真实底图和驾驶路线（点击展开/收起）</summary><img alt="山西7日自驾总路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_06.webp"><p class="mini" style="margin-top:6px">底图：OpenTopoMap/OSM；红线：OSRM道路路线。路线为模型结果，非当天高德导航指令。</p></details></div>
+
+<section class="day tint1 reveal" id="d1">
+  <img class="day-bg side-r" src="assets/img_07.webp" alt="" aria-hidden="true">
+  <header class="plate">
+    <span class="ghost" aria-hidden="true">01</span>
+    <figure class="polaroid t1"><img src="assets/img_07.webp" alt=""></figure>
+    <div class="plate-txt">
+      <span class="day-no">第1天 · 2026-12-05 · 浑源古城</span>
+      <h2><span class="theme">浑源古城</span></h2>
+      <p class="label">D1 潍坊 → 浑源古城</p>
+      <span class="sun">星期：周六 · 日出—日落：浑源 07:31—16:59</span>
+    </div>
+  </header>
+<div style="max-width:900px;margin:14px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:6px 0">🗺 D1 每日真实驾车路线图</summary><img alt="D1 实际驾车路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_08.webp"><p class="mini" style="margin-top:5px">D1 实际道路几何示意（OSRM/OSM），出发以实时高德导航为准。</p></details></div>
+  <div class="day-body">
+    <div class="tl"><div class="tl-row k-free"><div class="tl-t">07:00</div><div class="tl-what">潍坊出发；早餐可带走。 </div></div><div class="tl-row k-free"><div class="tl-t">09:00—09:15</div><div class="tl-what">服务区休息；11:10—11:30 午餐/加油；13:30—13:45 休息；15:45—16:30 力争到浑源酒店停车入住。 </div></div><div class="tl-row k-free"><div class="tl-t">18:00</div><div class="tl-what">前就近晚餐，不再开车跨城。 </div></div><div class="tl-row k-hop"><div class="tl-t">行车说明</div><div class="tl-what">潍坊→浑源古城/怡朵酒店：712.4 km，8h23m净驾。休息与餐食需另加约50分钟；07:00出发理论约16:13到达，拥堵即可能超过16:59日落，不能保证16:15入住。 </div></div><div class="tl-row k-meal"><div class="tl-t">用餐</div><div class="tl-what">蔡家酒楼（清和元店），浑源永安东大街财政局对面；北芪炖羊肉、过油肉、莜面；约50—65元/人。或小媳妇凉粉（永安西街），凉粉/羊杂粉汤约12—25元/人。 </div></div><div class="tl-row k-free"><div class="tl-t">收车与入住</div><div class="tl-what">怡朵酒店(浑源古城店)｜臻选双床房 ¥219，含双早；2×1.2米床，未达1.3米；2025年开业、院内免费停车、12/5 18:00前可免费取消。 <span class="chip">必做</span></div></div><div class="tl-row k-hop"><div class="tl-t">路段 1</div><div class="tl-what">潍坊 → 浑源古城（712.4 km · 8h23m 净驾）  <a class="rownav" href="https://uri.amap.com/navigation?from=119.1617,36.7079,%E6%BD%8D%E5%9D%8A&amp;to=113.6945,39.6991,%E6%B5%91%E6%BA%90%E5%8F%A4%E5%9F%8E&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 潍坊 → 浑源古城（712.4 km"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div></div>
+    <div class="margin-rail"><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" /></svg> 雨备</b><p>【雨雪／晚点 Plan B】若实时导航预计16:45以后到浑源，或荣乌高速结冰/封闭，直接在保定、涞源或灵丘安全城市提前过夜，D2取消悬空寺登临并调整后续；严禁为了日落目标赶车。 红线：16:59日落前收车；出发前核验雪情。</p></aside><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 晚点剪法</b><p>【像导游一样看门道】今日在恒山脚下收车：浑源古城是明清晋北街巷，晚饭以热羊肉和莜面暖身，保留体力给次日古建。</p></aside></div>
+  </div>
+  <div class="xrow no-export">
+    <button class="xbtn" data-x-for="#d1" data-x-label="第1天"
+      title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+  </div>
+</section>
+<section class="day tint2 reveal" id="d2">
+  <img class="day-bg side-l" src="assets/img_09.webp" alt="" aria-hidden="true">
+  <header class="plate">
+    <span class="ghost" aria-hidden="true">02</span>
+    <figure class="polaroid t0"><img src="assets/img_09.webp" alt=""></figure>
+    <div class="plate-txt">
+      <span class="day-no">第2天 · 2026-12-06 · 大同古城</span>
+      <h2><span class="theme">大同古城</span></h2>
+      <p class="label">D2 浑源 → 悬空寺 → 应县木塔 → 大同</p>
+      <span class="sun">星期：周日 · 日出—日落：大同 07:34—17:02</span>
+    </div>
+  </header>
+<div style="max-width:900px;margin:14px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:6px 0">🗺 D2 每日真实驾车路线图</summary><img alt="D2 实际驾车路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_10.webp"><p class="mini" style="margin-top:5px">D2 实际道路几何示意（OSRM/OSM），出发以实时高德导航为准。</p></details></div>
+  <div class="day-body">
+    <div class="tl"><div class="tl-row k-anchor"><div class="tl-t">07:30</div><div class="tl-what">早餐；08:15 浑源酒店出发，约5 km/10分钟到悬空寺停车。 </div></div><div class="tl-row k-anchor"><div class="tl-t">08:30—10:00</div><div class="tl-what">悬空寺：先在谷底看全景，确认无冰雪再决定登临；留排队/接驳时间。 </div></div><div class="tl-row k-anchor"><div class="tl-t">10:00—11:00</div><div class="tl-what">驾车至应县木塔约51.3 km；11:00—12:15 看木塔；12:15—13:00 木塔北街午餐。 </div></div><div class="tl-row k-anchor"><div class="tl-t">13:00—14:00</div><div class="tl-what">驾车至大同约68.7 km；14:00—16:00 古城短逛/入住；17:00 晚餐。 </div></div><div class="tl-row k-hop"><div class="tl-t">行车说明</div><div class="tl-what">浑源古城→悬空寺约5.0 km；悬空寺→应县木塔约51.3 km；应县木塔→大同古城约68.7 km。 </div></div><div class="tl-row k-meal"><div class="tl-t">用餐</div><div class="tl-what">午餐二女凉粉总店（应县木塔北街附近），荞麦凉粉、刀削面约20—35元/人；晚餐龙聚祥烧麦馆鼓楼店（大同鼓楼东街清远西街口），羊肉烧麦、过油肉约65—75元/人。 </div></div><div class="tl-row k-free"><div class="tl-t">收车与入住</div><div class="tl-what">陌上轻奢酒店(大同古城华严寺店)｜颂·好友欢聚三人房 ¥235/晚，3×1.35米，2026新开，12/6 20:00前免费取消；无专属免费停车，外围公共场约10—20元/晚。若停车优先，可换美丽豪大润发店亲子房¥272，2025开业/免费停车/当日18:00退，但一大一小床，不符双1.3米。 <span class="chip">必做</span></div></div><div class="tl-row k-hop"><div class="tl-t">路段 1</div><div class="tl-what">浑源古城 → 悬空寺（5.0 km · 10分）  <a class="rownav" href="https://uri.amap.com/navigation?from=113.6945,39.6991,%E6%B5%91%E6%BA%90%E5%8F%A4%E5%9F%8E&amp;to=113.7082,39.6594,%E6%82%AC%E7%A9%BA%E5%AF%BA&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 浑源古城 → 悬空寺（5.0 km "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 2</div><div class="tl-what">悬空寺 → 应县木塔（51.3 km · 45分）  <a class="rownav" href="https://uri.amap.com/navigation?from=113.7082,39.6594,%E6%82%AC%E7%A9%BA%E5%AF%BA&amp;to=113.1869,39.5649,%E5%BA%94%E5%8E%BF%E6%9C%A8%E5%A1%94&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 悬空寺 → 应县木塔（51.3 km"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 3</div><div class="tl-what">应县木塔 → 大同古城（68.7 km · 57分）  <a class="rownav" href="https://uri.amap.com/navigation?from=113.1869,39.5649,%E5%BA%94%E5%8E%BF%E6%9C%A8%E5%A1%94&amp;to=113.2953,40.0903,%E5%A4%A7%E5%90%8C%E5%8F%A4%E5%9F%8E&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 应县木塔 → 大同古城（68.7 k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div></div>
+    <div class="margin-rail"><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" /></svg> 雨备</b><p>【雨雪／晚点 Plan B】降雪/结冰时不登悬空寺，只在谷底仰望；若高速管制，取消木塔，优先安全抵大同。 红线：17:02前到大同停车；栈道封闭绝不硬上。</p></aside><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 晚点剪法</b><p>【像导游一样看门道】悬空寺“半天高”，悬在崖壁凹处避风雨；据资料其横梁插入岩体承重，登临窄梯陡且遇冰雪危险。应县木塔始建辽代，斗拱层层咬合如减震器，现主要看首层与院落，注意朱棣“峻极神功”匾。</p></aside></div>
+  </div>
+  <div class="xrow no-export">
+    <button class="xbtn" data-x-for="#d2" data-x-label="第2天"
+      title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+  </div>
+</section>
+<section class="day tint3 reveal" id="d3">
+  <img class="day-bg side-r" src="assets/img_07.webp" alt="" aria-hidden="true">
+  <header class="plate">
+    <span class="ghost" aria-hidden="true">03</span>
+    <figure class="polaroid t1"><img src="assets/img_07.webp" alt=""></figure>
+    <div class="plate-txt">
+      <span class="day-no">第3天 · 2026-12-07 · 大同古城</span>
+      <h2><span class="theme">大同古城</span></h2>
+      <p class="label">D3 云冈石窟 → 华严寺 → 善化寺</p>
+      <span class="sun">星期：周一 · 日出—日落：大同 07:35—17:02</span>
+    </div>
+  </header>
+<div style="max-width:900px;margin:14px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:6px 0">🗺 D3 每日真实驾车路线图</summary><img alt="D3 实际驾车路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_11.webp"><p class="mini" style="margin-top:5px">D3 实际道路几何示意（OSRM/OSM），出发以实时高德导航为准。</p></details></div>
+  <div class="day-body">
+    <div class="tl"><div class="tl-row k-anchor"><div class="tl-t">07:30</div><div class="tl-what">老柴削面早餐；08:15 出发去云冈，约18 km/20分钟；停车、检票与接驳留30分钟。 </div></div><div class="tl-row k-anchor"><div class="tl-t">09:00—11:45</div><div class="tl-what">云冈核心窟参观，建议观光车代步；12:15 城内午餐。 </div></div><div class="tl-row k-anchor"><div class="tl-t">13:15—14:45</div><div class="tl-what">华严寺；15:00—16:00 善化寺；16:15 酒店休息，17:15 晚餐。 </div></div><div class="tl-row k-hop"><div class="tl-t">行车说明</div><div class="tl-what">大同住处→云冈石窟→大同古城华严寺→善化寺→住处，OSRM约34.4 km/40分钟；城内停车时间另计。 </div></div><div class="tl-row k-meal"><div class="tl-t">用餐</div><div class="tl-what">老柴削面向阳里店（平城区向阳里小区），猪肉臊子刀削面约18—25元/人；晚餐紫泥369鼓楼店（鼓楼西街13号商铺），过油肉、酸菜炒莜面约70—75元/人，少点偏甜黄米糕。 </div></div><div class="tl-row k-free"><div class="tl-t">收车与入住</div><div class="tl-what">续住大同同房型第二晚；入住前确认第二晚¥235价格及取消条款。 <span class="chip">必做</span></div></div><div class="tl-row k-hop"><div class="tl-t">路段 1</div><div class="tl-what">大同古城 → 云冈石窟（18.0 km · 20分）  <a class="rownav" href="https://uri.amap.com/navigation?from=113.2953,40.0903,%E5%A4%A7%E5%90%8C%E5%8F%A4%E5%9F%8E&amp;to=113.1319,40.1097,%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 大同古城 → 云冈石窟（18.0 k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 2</div><div class="tl-what">云冈石窟 → 华严寺（14.5 km · 18分）  <a class="rownav" href="https://uri.amap.com/navigation?from=113.1319,40.1097,%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F&amp;to=113.2932,40.0914,%E5%8D%8E%E4%B8%A5%E5%AF%BA&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 云冈石窟 → 华严寺（14.5 km"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 3</div><div class="tl-what">华严寺 → 善化寺（1.9 km · 5分）  <a class="rownav" href="https://uri.amap.com/navigation?from=113.2932,40.0914,%E5%8D%8E%E4%B8%A5%E5%AF%BA&amp;to=113.2961,40.0846,%E5%96%84%E5%8C%96%E5%AF%BA&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 华严寺 → 善化寺（1.9 km ·"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div></div>
+    <div class="margin-rail"><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" /></svg> 雨备</b><p>【雨雪／晚点 Plan B】降雪大风则压缩云冈至重点窟，取消善化寺；若云冈临时关闭，改大同古城室内古建/博物馆。 红线：不为拍照爬雪后坡道；17:02前回车场。</p></aside><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 晚点剪法</b><p>【像导游一样看门道】云冈昙曜五窟的巨佛与北魏皇权相连；第20窟前壁坍塌，露天大佛反成地标。第6窟的雕刻讲佛陀故事，第12窟像1500年前的乐队。华严寺看辽代合掌露齿菩萨及天宫楼阁；善化寺看辽金大殿与彩塑。</p></aside></div>
+  </div>
+  <div class="xrow no-export">
+    <button class="xbtn" data-x-for="#d3" data-x-label="第3天"
+      title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+  </div>
+</section>
+<section class="day tint0 reveal" id="d4">
+  <img class="day-bg side-l" src="assets/img_12.webp" alt="" aria-hidden="true">
+  <header class="plate">
+    <span class="ghost" aria-hidden="true">04</span>
+    <figure class="polaroid t0"><img src="assets/img_12.webp" alt=""></figure>
+    <div class="plate-txt">
+      <span class="day-no">第4天 · 2026-12-08 · 太原</span>
+      <h2><span class="theme">太原</span></h2>
+      <p class="label">D4 大同 → 山西博物院 → 钟楼街</p>
+      <span class="sun">星期：周二 · 日出—日落：太原 07:33—17:11</span>
+    </div>
+  </header>
+<div style="max-width:900px;margin:14px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:6px 0">🗺 D4 每日真实驾车路线图</summary><img alt="D4 实际驾车路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_13.webp"><p class="mini" style="margin-top:5px">D4 实际道路几何示意（OSRM/OSM），出发以实时高德导航为准。</p></details></div>
+  <div class="day-body">
+    <div class="tl"><div class="tl-row k-anchor"><div class="tl-t">07:30</div><div class="tl-what">大同出发；09:30 服务区休息15分钟；11:15 太原滨河味道午餐。 </div></div><div class="tl-row k-anchor"><div class="tl-t">12:30—15:30</div><div class="tl-what">山西博物院下午预约场（停车、安检留30分钟）；16:00 入住泊然。 </div></div><div class="tl-row k-anchor"><div class="tl-t">16:30—17:00</div><div class="tl-what">步行钟楼街；17:30 晚餐。 </div></div><div class="tl-row k-hop"><div class="tl-t">行车说明</div><div class="tl-what">大同→山西博物院约276.9 km；省博→钟楼街/泊然约5.5 km；总282.3 km/净驾3h17m。 </div></div><div class="tl-row k-meal"><div class="tl-t">用餐</div><div class="tl-what">滨河味道漪汾桥西店（省博北侧约1.5 km），过油肉、酱肘花约75—90元/人；晚餐林香斋钟楼街/解放路店，铜火锅、过油肉约75—95元/人，少点甜口糖醋丸子。 </div></div><div class="tl-row k-free"><div class="tl-t">收车与入住</div><div class="tl-what">泊然酒店(太原柳巷钟楼街店)｜标准双床房含2早¥223，2×1.35米；合作公共停车场免费，当天12/8 18:00前可免费取消；近3年装修年份未公示，是不满足/未证实项。 <span class="chip">必做</span></div></div><div class="tl-row k-hop"><div class="tl-t">路段 1</div><div class="tl-what">大同古城 → 山西博物院（276.9 km · 3h07m）  <a class="rownav" href="https://uri.amap.com/navigation?from=113.2953,40.0903,%E5%A4%A7%E5%90%8C%E5%8F%A4%E5%9F%8E&amp;to=112.5313,37.8653,%E5%B1%B1%E8%A5%BF%E5%8D%9A%E7%89%A9%E9%99%A2&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 大同古城 → 山西博物院（276.9"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 2</div><div class="tl-what">山西博物院 → 钟楼街（5.5 km · 12分）  <a class="rownav" href="https://uri.amap.com/navigation?from=112.5313,37.8653,%E5%B1%B1%E8%A5%BF%E5%8D%9A%E7%89%A9%E9%99%A2&amp;to=112.567,37.8669,%E9%92%9F%E6%A5%BC%E8%A1%97&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 山西博物院 → 钟楼街（5.5 km"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div></div>
+    <div class="margin-rail"><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" /></svg> 雨备</b><p>【雨雪／晚点 Plan B】省博预约失败或高速延误，改钟楼街与室内街区；若13:30仍未到太原，放弃省博，先入住。 红线：省博16:00停止入馆；17:11前完成停车。</p></aside><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 晚点剪法</b><p>【像导游一样看门道】省博把晋国、丝路和北朝串起来：晋侯鸟尊是西周晋国礼器，虞弘墓石椁刻出粟特人的宴饮与圣火，娄睿墓壁画的马仿佛要跑出墙面，侯马盟书把春秋政治誓约留在玉片上。</p></aside></div>
+  </div>
+  <div class="xrow no-export">
+    <button class="xbtn" data-x-for="#d4" data-x-label="第4天"
+      title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+  </div>
+</section>
+<section class="day tint1 reveal" id="d5">
+  <img class="day-bg side-r" src="assets/img_14.webp" alt="" aria-hidden="true">
+  <header class="plate">
+    <span class="ghost" aria-hidden="true">05</span>
+    <figure class="polaroid t1"><img src="assets/img_14.webp" alt=""></figure>
+    <div class="plate-txt">
+      <span class="day-no">第5天 · 2026-12-09 · 平遥古城</span>
+      <h2><span class="theme">平遥古城</span></h2>
+      <p class="label">D5 太原 → 晋祠 → 乔家大院 → 平遥</p>
+      <span class="sun">星期：周三 · 日出—日落：平遥 07:33—17:14</span>
+    </div>
+  </header>
+<div style="max-width:900px;margin:14px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:6px 0">🗺 D5 每日真实驾车路线图</summary><img alt="D5 实际驾车路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_15.webp"><p class="mini" style="margin-top:5px">D5 实际道路几何示意（OSRM/OSM），出发以实时高德导航为准。</p></details></div>
+  <div class="day-body">
+    <div class="tl"><div class="tl-row k-anchor"><div class="tl-t">06:50</div><div class="tl-what">清和元头脑与羊肉烧麦早餐；08:00 出发，约26.8 km/30分钟到晋祠停车。 </div></div><div class="tl-row k-anchor"><div class="tl-t">08:40—10:40</div><div class="tl-what">晋祠主轴线；11:00—11:40 去乔家大院约38.6 km；11:40—12:20 午餐。 </div></div><div class="tl-row k-anchor"><div class="tl-t">12:30—14:30</div><div class="tl-what">乔家大院；14:45—15:20 去平遥约36.6 km；16:00 入住、停车；17:30 晚餐。 </div></div><div class="tl-row k-hop"><div class="tl-t">行车说明</div><div class="tl-what">太原→晋祠26.8 km；晋祠→乔家38.6 km；乔家→平遥36.6 km；合计102.0 km/净驾1h35m。 </div></div><div class="tl-row k-meal"><div class="tl-t">用餐</div><div class="tl-what">早清和元铜锣湾店（解放路铜锣湾旁），头脑/羊肉烧麦约35—50元/人；午乔家外围明码标价削面馆约25—35元/人；晚天元奎饭店南大街73号，平遥牛肉/咸口栲栳栳约70—85元/人。 </div></div><div class="tl-row k-free"><div class="tl-t">收车与入住</div><div class="tl-what">平遥陌上轻奢酒店(平遥古城站店)｜品学·智能双床房¥300/晚，2×1.35米；2024开业，免费停车/接送，12/9 18:00前免费取消。勿误订风韵房2×1.1米床。 <span class="chip">必做</span></div></div><div class="tl-row k-hop"><div class="tl-t">路段 1</div><div class="tl-what">钟楼街 → 晋祠博物馆（26.8 km · 35分）  <a class="rownav" href="https://uri.amap.com/navigation?from=112.567,37.8669,%E9%92%9F%E6%A5%BC%E8%A1%97&amp;to=112.4443,37.7073,%E6%99%8B%E7%A5%A0%E5%8D%9A%E7%89%A9%E9%A6%86&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 钟楼街 → 晋祠博物馆（26.8 k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 2</div><div class="tl-what">晋祠博物馆 → 乔家大院（38.6 km · 32分）  <a class="rownav" href="https://uri.amap.com/navigation?from=112.4443,37.7073,%E6%99%8B%E7%A5%A0%E5%8D%9A%E7%89%A9%E9%A6%86&amp;to=112.4256,37.4198,%E4%B9%94%E5%AE%B6%E5%A4%A7%E9%99%A2&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 晋祠博物馆 → 乔家大院（38.6 "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 3</div><div class="tl-what">乔家大院 → 平遥古城（36.6 km · 28分）  <a class="rownav" href="https://uri.amap.com/navigation?from=112.4256,37.4198,%E4%B9%94%E5%AE%B6%E5%A4%A7%E9%99%A2&amp;to=112.1763,37.202,%E5%B9%B3%E9%81%A5%E5%8F%A4%E5%9F%8E&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 乔家大院 → 平遥古城（36.6 k"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div></div>
+    <div class="margin-rail"><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" /></svg> 雨备</b><p>【雨雪／晚点 Plan B】雨雪只保晋祠和安全抵平遥，乔家直接删；腰膝不适不登高楼。 红线：17:14前到平遥酒店停车；不驾车穿古城。</p></aside><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 晚点剪法</b><p>【像导游一样看门道】晋祠从“桐叶封弟”讲晋国起源；看周柏、难老泉、圣母殿宋代侍女彩塑和鱼沼飞梁。乔家大院的院落布局从高处看似双喜字，院内可看万人球、犀牛望月镜与九龙灯。</p></aside></div>
+  </div>
+  <div class="xrow no-export">
+    <button class="xbtn" data-x-for="#d5" data-x-label="第5天"
+      title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+  </div>
+</section>
+<section class="day tint2 reveal" id="d6">
+  <img class="day-bg side-l" src="assets/img_09.webp" alt="" aria-hidden="true">
+  <header class="plate">
+    <span class="ghost" aria-hidden="true">06</span>
+    <figure class="polaroid t0"><img src="assets/img_09.webp" alt=""></figure>
+    <div class="plate-txt">
+      <span class="day-no">第6天 · 2026-12-10 · 平遥古城</span>
+      <h2><span class="theme">平遥古城</span></h2>
+      <p class="label">D6 平遥古城 → 双林寺</p>
+      <span class="sun">星期：周四 · 日出—日落：平遥 07:34—17:14</span>
+    </div>
+  </header>
+<div style="max-width:900px;margin:14px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:6px 0">🗺 D6 每日真实驾车路线图</summary><img alt="D6 实际驾车路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_16.webp"><p class="mini" style="margin-top:5px">D6 实际道路几何示意（OSRM/OSM），出发以实时高德导航为准。</p></details></div>
+  <div class="day-body">
+    <div class="tl"><div class="tl-row k-anchor"><div class="tl-t">07:30</div><div class="tl-what">酒店早餐；08:15 酒店接送/停城外步行入古城。 </div></div><div class="tl-row k-anchor"><div class="tl-t">08:30—10:00</div><div class="tl-what">日昇昌；10:15—11:30 协同庆；11:45—12:45 洪武记午餐。 </div></div><div class="tl-row k-anchor"><div class="tl-t">13:00—14:00</div><div class="tl-what">县衙；14:15—14:30 去双林寺约7 km；14:30—16:00 彩塑参观；16:30 回酒店。 </div></div><div class="tl-row k-hop"><div class="tl-t">行车说明</div><div class="tl-what">平遥古城外停车点→双林寺→酒店约15.4 km/净驾19分钟；古城内步行为主，接送以酒店实际运营为准。 </div></div><div class="tl-row k-meal"><div class="tl-t">用餐</div><div class="tl-what">洪武记饭店南大街84号，老陈醋焖牛肉/炒碗托约60—75元/人；晚餐老赵家山西铜火锅古城店（古城内具体门牌待复核），烧肉/酥肉铜锅约65—80元/人。 </div></div><div class="tl-row k-free"><div class="tl-t">收车与入住</div><div class="tl-what">续住平遥陌上轻奢同款品学·智能双床房第二晚¥300；当天18:00前免费取消以第二晚订单复核。 <span class="chip">必做</span></div></div><div class="tl-row k-hop"><div class="tl-t">路段 1</div><div class="tl-what">平遥古城 → 双林寺（7.7 km · 10分）  <a class="rownav" href="https://uri.amap.com/navigation?from=112.1763,37.202,%E5%B9%B3%E9%81%A5%E5%8F%A4%E5%9F%8E&amp;to=112.1183,37.1729,%E5%8F%8C%E6%9E%97%E5%AF%BA&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 平遥古城 → 双林寺（7.7 km "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div><div class="tl-row k-hop"><div class="tl-t">路段 2</div><div class="tl-what">双林寺 → 平遥古城（7.7 km · 10分）  <a class="rownav" href="https://uri.amap.com/navigation?from=112.1183,37.1729,%E5%8F%8C%E6%9E%97%E5%AF%BA&amp;to=112.1763,37.202,%E5%B9%B3%E9%81%A5%E5%8F%A4%E5%9F%8E&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 双林寺 → 平遥古城（7.7 km "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div></div>
+    <div class="margin-rail"><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" /></svg> 雨备</b><p>【雨雪／晚点 Plan B】雨雪改为古城两处核心小馆加室内茶歇，取消双林寺；石板路滑则坐电瓶车，不爬城墙。王家大院为远距离支线，需要大幅改动D6及D7休息，不并入主线。 红线：16:30前回酒店；次日长途不熬夜。</p></aside><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 晚点剪法</b><p>【像导游一样看门道】日昇昌票号用密押让银两汇票跨省通行；协同庆地下金库的大金龙藏着晋商的财富想象；县衙看清代地方治理。双林寺土墙内有大量明代彩塑，千佛殿韦驮像身姿拧成蓄势待发的S形。</p></aside></div>
+  </div>
+  <div class="xrow no-export">
+    <button class="xbtn" data-x-for="#d6" data-x-label="第6天"
+      title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+  </div>
+</section>
+<section class="day tint3 reveal" id="d7">
+  <img class="day-bg side-r" src="assets/img_07.webp" alt="" aria-hidden="true">
+  <header class="plate">
+    <span class="ghost" aria-hidden="true">07</span>
+    <figure class="polaroid t1"><img src="assets/img_07.webp" alt=""></figure>
+    <div class="plate-txt">
+      <span class="day-no">第7天 · 2026-12-11 · 返回潍坊</span>
+      <h2><span class="theme">返回潍坊</span></h2>
+      <p class="label">D7 平遥 → 潍坊</p>
+      <span class="sun">星期：周五 · 日出—日落：潍坊 07:05—16:48</span>
+    </div>
+  </header>
+<div style="max-width:900px;margin:14px auto;padding:0 16px"><details open><summary style="cursor:pointer;font-weight:700;color:var(--teal);padding:6px 0">🗺 D7 每日真实驾车路线图</summary><img alt="D7 实际驾车路线图" style="display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)" src="assets/img_17.webp"><p class="mini" style="margin-top:5px">D7 实际道路几何示意（OSRM/OSM），出发以实时高德导航为准。</p></details></div>
+  <div class="day-body">
+    <div class="tl"><div class="tl-row k-free"><div class="tl-t">07:00</div><div class="tl-what">平遥出发；09:00—09:15 服务区休息；11:15—11:40 午餐/加油。 </div></div><div class="tl-row k-free"><div class="tl-t">13:40—13:55</div><div class="tl-what">休息；按净驾7h47m加55分钟停靠，理论约15:42抵潍坊，留拥堵余量。 </div></div><div class="tl-row k-free"><div class="tl-t">16:00</div><div class="tl-what">前力争到家，最晚16:48日落前收车。 </div></div><div class="tl-row k-hop"><div class="tl-t">行车说明</div><div class="tl-what">平遥→潍坊约690.1 km/净驾7h48m；高德实时导航决定是否在济南/德州等合适地点提前停靠。 </div></div><div class="tl-row k-meal"><div class="tl-t">用餐</div><div class="tl-what">早餐酒店含餐；午餐服务区明码标价简餐约35—50元/人；回家后自理。 </div></div><div class="tl-row k-free"><div class="tl-t">收车与入住</div><div class="tl-what">回潍坊，无住宿。若雪情或导航预计日落后抵达，在沿途安全城市加住一晚。 <span class="chip">必做</span></div></div><div class="tl-row k-hop"><div class="tl-t">路段 1</div><div class="tl-what">平遥古城 → 潍坊（690.1 km · 7h48m 净驾）  <a class="rownav" href="https://uri.amap.com/navigation?from=112.1763,37.202,%E5%B9%B3%E9%81%A5%E5%8F%A4%E5%9F%8E&amp;to=119.1617,36.7079,%E6%BD%8D%E5%9D%8A&amp;mode=car&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="导航到 平遥古城 → 潍坊（690.1 km"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a></div></div></div>
+    <div class="margin-rail"><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+  <path d="M16 14v6" />
+  <path d="M8 14v6" />
+  <path d="M12 16v6" /></svg> 雨备</b><p>【雨雪／晚点 Plan B】前一晚有降雪或高速封闭时延期出发；导航预计16:48以后到潍坊，提前在德州/济南等安全城市过夜，不夜驾。 红线：16:48日落前收车；不以赶路代替休息。</p></aside><aside class="note-card"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg> 晚点剪法</b><p>【像导游一样看门道】返程不叠加景点，留下最后的光线给驾驶和安全回家。</p></aside></div>
+  </div>
+  <div class="xrow no-export">
+    <button class="xbtn" data-x-for="#d7" data-x-label="第7天"
+      title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+  </div>
+</section>
+
+  <div class="endcap reveal">
+    <img src="assets/img_18.webp" alt="">
+    <p>七日晋韵，一路顺风，平安回家。</p>
+  </div>
+
+  <div class="backmatter" id="backmatter">
+  <div class="xrow narrow no-export">
+    <button class="xbtn" data-x-for="#backmatter" data-x-label="附录"
+      title="把附录(航段·住宿·预算·清单)存成图片,可发朋友圈">〔保存附录〕</button>
+  </div>
+  <div class="appendix">
+    <h2 class="sec reveal" id="legs"><svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg> 航段速览</h2>
+    <div class="leg"><b>2026-12-05</b> 潍坊 → 浑源 <span class="mini">D1 12/5 周六 · 07:00→日落前收车 · 712.4 km / 8h23m · 过夜：浑源</span><details><summary>备选</summary><p>遇降雪或晚点按当日 Plan B 提前收车</p></details></div><div class="leg"><b>2026-12-06</b> 悬空寺 → 大同 <span class="mini">D2 12/6 周日 · 07:30–08:15→日落前收车 · 125.2 km / 1h52m · 过夜：大同①</span><details><summary>备选</summary><p>遇降雪或晚点按当日 Plan B 提前收车</p></details></div><div class="leg"><b>2026-12-07</b> 云冈 → 善化寺 <span class="mini">D3 12/7 周一 · 07:30–08:15→日落前收车 · 34.4 km / 40m · 过夜：大同②</span><details><summary>备选</summary><p>遇降雪或晚点按当日 Plan B 提前收车</p></details></div><div class="leg"><b>2026-12-08</b> 大同 → 钟楼街 <span class="mini">D4 12/8 周二 · 07:30–08:15→日落前收车 · 282.3 km / 3h17m · 过夜：太原</span><details><summary>备选</summary><p>遇降雪或晚点按当日 Plan B 提前收车</p></details></div><div class="leg"><b>2026-12-09</b> 晋祠 → 平遥 <span class="mini">D5 12/9 周三 · 07:30–08:15→日落前收车 · 102.0 km / 1h35m · 过夜：平遥①</span><details><summary>备选</summary><p>遇降雪或晚点按当日 Plan B 提前收车</p></details></div><div class="leg"><b>2026-12-10</b> 平遥古城 → 双林寺 <span class="mini">D6 12/10 周四 · 07:30–08:15→日落前收车 · 15.4 km / 19m · 过夜：平遥②</span><details><summary>备选</summary><p>遇降雪或晚点按当日 Plan B 提前收车</p></details></div><div class="leg"><b>2026-12-11</b> 平遥 → 潍坊 <span class="mini">D7 12/11 周五 · 07:00→日落前收车 · 690.1 km / 7h48m · 过夜：回家</span><details><summary>备选</summary><p>遇降雪或晚点按当日 Plan B 提前收车</p></details></div>
+    <h2 class="sec reveal" id="hotels"><svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+  <path d="M12 4v6" />
+  <path d="M2 18h20" /></svg> 住宿</h2>
+    <div class="hotel"><h3>12/5 浑源 · 怡朵酒店臻选双床 ¥219</h3><p class="mini">2×1.2m【床宽不达标】；2025开业；院内免费停车；入住日18:00前免费取消。</p><ul><li><a href="https://uri.amap.com/search?keyword=%E6%80%A1%E6%9C%B5%E9%85%92%E5%BA%97%E8%87%BB%E9%80%89%E5%8F%8C%E5%BA%8A&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener">怡朵酒店臻选双床 ¥219</a> <span class="mini">12/5 浑源</span></li></ul></div><div class="hotel"><h3>12/6—7 大同 · 陌上轻奢颂·好友欢聚三人房 ¥235/晚</h3><p class="mini">3×1.35m；2026开业；【无专属免费停车，公共场收费】；入住日20:00前免费取消。</p><ul><li><a href="https://uri.amap.com/search?keyword=%E9%99%8C%E4%B8%8A%E8%BD%BB%E5%A5%A2%E9%A2%82%C2%B7%E5%A5%BD%E5%8F%8B%E6%AC%A2%E8%81%9A%E4%B8%89%E4%BA%BA%E6%88%BF&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener">陌上轻奢颂·好友欢聚三人房 ¥235/晚</a> <span class="mini">12/6—7 大同</span></li></ul></div><div class="hotel"><h3>大同备选 · 美丽豪静雅阳光亲子房 ¥272/晚</h3><p class="mini">一大一小床【不符双1.3m】；2025开业；免费停车；入住日18:00前免费取消。</p><ul><li><a href="https://uri.amap.com/search?keyword=%E7%BE%8E%E4%B8%BD%E8%B1%AA%E9%9D%99%E9%9B%85%E9%98%B3%E5%85%89%E4%BA%B2%E5%AD%90%E6%88%BF&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener">美丽豪静雅阳光亲子房 ¥272/晚</a> <span class="mini">大同备选</span></li></ul></div><div class="hotel"><h3>12/8 太原 · 泊然标准双床房含双早 ¥223</h3><p class="mini">2×1.35m；【近3年装修年份未公示】；合作场免费停车；入住日18:00前免费取消。</p><ul><li><a href="https://uri.amap.com/search?keyword=%E6%B3%8A%E7%84%B6%E6%A0%87%E5%87%86%E5%8F%8C%E5%BA%8A%E6%88%BF%E5%90%AB%E5%8F%8C%E6%97%A9&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener">泊然标准双床房含双早 ¥223</a> <span class="mini">12/8 太原</span></li></ul></div><div class="hotel"><h3>太原备选 · 全季省博店双床 ¥333</h3><p class="mini">2×1.35m、2025开业、免费停车；【超预算33元，前一日23:00取消截止】。</p><ul><li><a href="https://uri.amap.com/search?keyword=%E5%85%A8%E5%AD%A3%E7%9C%81%E5%8D%9A%E5%BA%97%E5%8F%8C%E5%BA%8A&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener">全季省博店双床 ¥333</a> <span class="mini">太原备选</span></li></ul></div><div class="hotel"><h3>12/9—10 平遥 · 陌上轻奢品学·智能双床 ¥300/晚</h3><p class="mini">2×1.35m；2024开业；自有免费停车；入住日18:00前免费取消。避开风韵房1.1m床。</p><ul><li><a href="https://uri.amap.com/search?keyword=%E9%99%8C%E4%B8%8A%E8%BD%BB%E5%A5%A2%E5%93%81%E5%AD%A6%C2%B7%E6%99%BA%E8%83%BD%E5%8F%8C%E5%BA%8A&amp;callnative=1&amp;src=trip-planner" target="_blank" rel="noopener">陌上轻奢品学·智能双床 ¥300/晚</a> <span class="mini">12/9—10 平遥</span></li></ul></div>
+  </div>
+  <div class="appendix wide">
+    <h2 class="sec reveal" id="budget"><svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg> 预算</h2>
+    <table class="budget"><tr><th>项目</th><th>费用</th><th>注</th></tr><tr><td>油费</td><td>约1,583元</td><td class="mini">2050 km÷100×9 L×(山东8.56/山西8.60均值8.58元/L)</td></tr><tr><td>高速费</td><td>约880—980元</td><td class="mini">一类客车约0.45—0.50元/km，ETC可能折扣</td></tr><tr><td>停车费</td><td>约80—140元</td><td class="mini">景区停车；若住大同古城内另有公共场收费</td></tr><tr><td>住宿</td><td>约1,512—1,586元</td><td class="mini">浑源219＋大同235—272×2＋太原223＋平遥300×2</td></tr><tr><td>门票</td><td>约1,675—1,995元</td><td class="mini">3成人上限约1995；女儿如符合半价约1675</td></tr><tr><td>餐饮</td><td>约1,820—2,520元</td><td class="mini">3人7天，约260—360元/天</td></tr><tr class="total"><td>合计</td><td colspan="2">约7,550—8,800元（不含购物、人工讲解、因天气加住）</td></tr></table>
+  </div>
+  <div class="appendix">
+    <h2 class="sec reveal" id="checklist"><svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" /></svg> 行前清单</h2>
+    <ol><li><b>预约/购票：12/6 悬空寺登临</b> — 11/29 周日 07:20 已开；12/5 20:00可盯补放 · 入园15＋登临100元/成人<p class="mini">北岳云游微信小程序；身份证实名；大风冰雪可能停登</p></li><li><b>预约/购票：12/6 应县木塔</b> — 首轮具体整点待公布 · 约50元/成人<p class="mini">应县木塔官方购票入口；冬季约08:00—17:00，仅一层开放</p></li><li><b>预约/购票：12/7 云冈石窟</b> — 最早可约日按“提前7日内不含当日”推算为11/30；精确时刻待公布 · 淡季约100元/成人<p class="mini">云冈研究院/云冈石窟文旅微信小程序；实名分时，无人工售票窗</p></li><li><b>预约/购票：12/7 华严寺/善化寺</b> — 首轮具体时刻待公布 · 约40元/0元<p class="mini">景区官方渠道；冬季约08:30—17:30，周一正常开放</p></li><li><b>预约/购票：12/8 山西博物院</b> — 12/5 周六 20:00 · 免费；预约下午场<p class="mini">山西博物院微信公众号→参观服务；实名，周一闭馆</p></li><li><b>预约/购票：12/9 晋祠博物馆</b> — 常态开放；首轮准确时刻待公布 · 淡季约65元/成人<p class="mini">中国晋祠/太原市文保院官方入口；冬季约08:30—17:00</p></li><li><b>预约/购票：12/9 乔家大院</b> — 常态开放；首轮准确时刻待公布 · 约115元/成人<p class="mini">乔家大院官方渠道；实名；冬季约08:30—17:30</p></li><li><b>预约/购票：12/10 平遥古城</b> — 常态开放；首轮准确时刻待公布 · 入城免费预约；通票约125元/成人<p class="mini">平遥古城景区官方服务平台；实名；小景点约08:00—17:30</p></li><li><b>预约/购票：12/10 双林寺</b> — 常态开放；首轮准确时刻待公布 · 约35—40元/成人<p class="mini">平遥官方平台；冬季约08:00—17:30</p></li><li><b>12/5前核实山西博物院12/8下午场预约；确认悬空寺登临是否抢到。</b> — 出发前核对 · <p class="mini">逐项确认，不留隐患</p></li><li><b>48小时内复核晋北降雪、风力、高速结冰/封闭及每日导航预计抵达时刻。</b> — 出发前核对 · <p class="mini">逐项确认，不留隐患</p></li><li><b>再核每晚房型床宽、3人入住许可、停车入口与当日18:00前取消条款。</b> — 出发前核对 · <p class="mini">逐项确认，不留隐患</p></li><li><b>女儿身份证、年龄/学生证、门票优惠与早餐政策。</b> — 出发前核对 · <p class="mini">逐项确认，不留隐患</p></li><li><b>玻璃水、轮胎、刹车、保暖衣物、热水、防滑用品。</b> — 出发前核对 · <p class="mini">逐项确认，不留隐患</p></li></ol>
+  </div>
+  <div class="appendix wide">
+    <h2 class="sec reveal"><svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg> 行前须知</h2>
+    <div class="brief-grid"><div class="brief-card"><h3>应急</h3><p>出行总规则：通常7—8点出发，首尾赶路日07:00；不夜驾。结合腰椎与膝盖省力需求，长途每约2小时停车活动15分钟；避免提重物、湿滑台阶和连续长距离步行。全程以铺装高速/国省道为主，五台山、壶口不塞入此行。</p></div><div class="brief-card"><h3>安全</h3><p>领克01冬季专项准备：车辆：-25℃或更低标号玻璃水；胎压按车辆手册/车门铭牌并考虑低温；四轮胎纹、刹车、灯光、雨刷、蓄电池。；备品：便携防滑链、冰铲、保暖手套、毯子、热水、充电宝、身份证；防滑链只在允许路段和适配轮胎时使用。；路况：12/6—7晋北弱降雪风险；查高速管制与服务区状态。SUV四驱不能代替冰雪胎和安全车速。</p></div><div class="brief-card"><h3>天气</h3><p>浑源/大同（常年 白天约-1～2℃；夜间约-11～-15℃；11/30预报 12/6—7晋北可能弱降雪、降温；大同12/7约-8～-3℃，12/8低温趋势约-15.5℃。）；太原（常年 白天约3～6℃；夜间约-7～-10℃；11/30预报 12/8—11大致-4～4.5℃，多云间晴。）；平遥（常年 白天约4～7℃；夜间约-5～-8℃；11/30预报 大致-4.5～5.1℃，多云间晴。）。注：11月30日Open-Meteo中期数值预报仅提示趋势，临近出发须核对中央气象台与山西交警路况。</p></div><div class="brief-card"><h3>节假与人流</h3><p>使用方法：1 出发前48小时：查中央气象台、山西交警、景区公告和酒店订单取消截止。；2 每早：高德按当日逐跳点位重新算路；路线图只供整体看方向。；3 买票：先确认姓名、身份证、孩子年龄与优惠资格；重点先约悬空寺登临和省博。；4 行车中：每约2小时停车活动；若导航预计日落后到店，立即剪掉非核心景点或提前过夜。；5 到店与景区：确认停车入口、实际可入住房型、最后检票时间；发现冰雪结冰不登栈道。</p></div><div class="brief-card"><h3>货币与支付</h3><p>美食导航总表（偏咸香肉菜，少点甜口）：浑源：小媳妇凉粉，永安西街；蔡家酒楼清和元店，永安东大街财政局对面（香辣凉粉/羊杂12—25元；炖羊肉/过油肉50—65元）；应县：二女凉粉总店，木塔北街附近（荞麦凉粉/削面20—35元）；大同：龙聚祥鼓楼店，鼓楼东街清远西街口；紫泥369鼓楼店，鼓楼西街13号（羊肉烧麦65—75元；过油肉/莜面70—75元）；太原：滨河味道漪汾桥西店；清和元铜锣湾店，解放路铜锣湾旁（过油肉/酱肘75—90元；头脑/羊肉烧麦35—50元）；平遥：天元奎，南大街73号；洪武记，南大街84号（平遥牛肉70—85元；老陈醋焖牛肉/炒碗托60—75元）</p></div><div class="brief-card"><h3>通信</h3><p>里程口径：各分段里程与时间均来自所附OSRM实测路线图，主线合计1,961.8公里；油费预算按2,050公里预留市内与进出服务区冗余。OSRM净驾不含休息、排队、停车和拥堵。</p></div><div class="brief-card"><h3>保险</h3><p>资料与地图口径：地图底图 © OpenTopoMap（CC-BY-SA）/© OpenStreetMap contributors；红色道路几何与里程来自OSRM路网模型。地图为2026-11-30规划路线，不能反映出发日封路、施工、限行或天气。地图中底图版权标识保留。 预约/酒店/餐饮/气象资料于2026-11-30实查整理；各项首轮放票规则、具体房价和营业信息须以景区、酒店及餐馆最新公告为准。特别是应县木塔、云冈石窟、平遥古城等常态开放项目的首轮准确整点未单独公布，不写成确定时刻。</p></div></div>
+  </div>
+  <div class="appendix">
+    <h2 class="sec reveal"><svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5" />
+  <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" />
+  <path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" />
+  <path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" />
+  <path d="M18 18a4 4 0 0 0 2-7.464" />
+  <path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" />
+  <path d="M6 18a4 4 0 0 1-2-7.464" />
+  <path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" /></svg> 关键取舍</h2>
+    <ol><li>① 北进南出：潍坊先到浑源，再经大同、太原、平遥回潍坊，避免去回同一路段折返。</li><li>② 大同与平遥各连住两晚，少搬行李；周一留给正常开放的云冈和古寺，周二参观山西博物院。</li><li>③ 七天只设首尾两段长途，五天覆盖悬空寺、木塔、云冈、晋祠、平遥与双林寺。</li><li>④ 兼顾腰膝：悬空寺登临为可选，古城与大院主打平地短线，云冈可坐观光车。</li><li>⑤ 12月晋北可能降雪；每一天有删减顺序和日落前收车红线。</li></ol>
+    <h2 class="sec reveal"><svg class="ic draw" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg> 出票前待复核</h2>
+    <ul class="warn"><li>女儿年龄未提供：表内按成人全票列价；如符合未成年人/学生优惠，持身份证及学生证按购票页选半票。悬空寺不登临只需入园票，腰膝不适优先此方案。</li><li>上述为2026-11-30在携程实查的指定入住日期方案，实时库存与取消条款可能变动，预订前请核对订单页（尚未下单）。女儿年龄未给，入住人数与早餐儿童政策须在订单页再确认。</li><li>油价按2026-11-30核查资料；12/10 24:00可能调价。门票具体结算以女儿年龄、登临选择和购票页为准。</li></ul>
+  </div>
+  </div>
+
+  <footer>
+    一家3口（夫妻＋女儿）· 2021款四驱领克01 · 汇率 <br>
+    日出日落：本地天文计算 · 价格以预订渠道实时为准
+  </footer>
+</main>
+</div>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    var bar = document.querySelector('.progress');
+    addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    }, { passive: true });
+  }
+
+  var links = [].slice.call(document.querySelectorAll('.chips a[data-spy]'));
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) {
+        l.classList.toggle('active', l.getAttribute('data-spy') === e.target.id);
+      });
+      var act = document.querySelector('.chips a.active');
+      var bar = document.getElementById('chipbar');
+      if (act && bar) bar.scrollTo({ left: act.offsetLeft - bar.clientWidth / 2 + act.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  links.forEach(function (l) {
+    var t = document.getElementById(l.getAttribute('data-spy'));
+    if (t) spy.observe(t);
+  });
+
+  document.querySelectorAll('details.hoplinks').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      var box = d.querySelector('.map-embed');
+      if (!box || box.dataset.done) return;
+      box.dataset.done = '1';
+      var f = document.createElement('iframe');
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.src = box.dataset.src;
+      f.addEventListener('load', function () {
+        var ph = box.querySelector('.map-ph'); if (ph) ph.remove();
+      });
+      box.appendChild(f);
+    });
+  });
+
+  if (reduce) {
+    document.querySelectorAll('.reveal').forEach(function (n) { n.classList.add('in'); });
+  } else {
+    var rev = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (n) { rev.observe(n); });
+  }
+})();
+</script>
+<script>
+
+(function () {
+  var BG = "#f6efe3", THEME = "插画版", PAGE_ROOT = ".folio";
+  var XCSS = ".reveal,.js .reveal,.reveal.in{opacity:1!important;transform:none!important;filter:none!important}h2.sec .ic{stroke-dashoffset:0!important}.progress{display:none!important}.cover{min-height:940px!important}" +
+    '.no-export{display:none!important}' +
+    // the capture root's own margin would push the picture down inside the
+    // foreignObject and crop the same amount off the bottom (scrollHeight
+    // does not include it) — the wrap already sits flush, so drop it
+    '.__xbody>*{margin:0!important}' +
+    '*{animation:none!important;transition:none!important}';
+  function styleText() {
+    var t = '';
+    Array.prototype.forEach.call(document.querySelectorAll('style'),
+      function (s) { t += s.textContent + '\n'; });
+    // The CSS is spliced into an XML document, so a bare '<' or '&' anywhere
+    // in it — a comparison in a comment is enough — makes the whole SVG
+    // unparseable and the export dies as "渲染引擎不支持". Escape both.
+    return pxify(t + XCSS + bodyWrapCss())
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  }
+  // Inside a foreignObject, vh/svh resolve against the SVG box — which for a
+  // whole-page capture is the WHOLE PAGE. A 100svh cover then eats the entire
+  // image and everything after it falls off the canvas (the export looked
+  // like "only the cover came out"). Freeze viewport units to the reader's
+  // real viewport instead. Skipped inside url(...) because the base64 of an
+  // embedded image can contain digit+"vh" by pure chance and would corrupt.
+  function pxify(css) {
+    var VH = innerHeight, VW = innerWidth;
+    var RE = /(-?\d*\.?\d+)(dvh|svh|lvh|vh|dvw|svw|lvw|vw|vmin|vmax)(?![\w-])/g;
+    // url() may be upper-case or carry a quoted payload with a literal ")"
+    var URL_RE = /(url\((?:"[^"]*"|'[^']*'|[^)]*)\))/gi;
+    return css.split(URL_RE).map(function (part, i) {
+      if (i % 2) return part;                       // odd slots are url(...)
+      return part.replace(RE, function (m, n, unit, off, str) {
+        // no left boundary in RE (lookbehind would be a SyntaxError on
+        // older Safari) — reject by hand when the match is the tail of an
+        // identifier such as --pad-2vw or .h100vh
+        if (off > 0 && /[\w-]/.test(str.charAt(off - 1))) return m;
+        var base = unit === 'vmin' ? Math.min(VW, VH)
+                 : unit === 'vmax' ? Math.max(VW, VH)
+                 : unit.charAt(unit.length - 1) === 'h' ? VH : VW;
+        return (parseFloat(n) * base / 100).toFixed(2) + 'px';
+      });
+    }).join('');
+  }
+  // The body's own rules never match inside the capture (there is no body
+  // element in it), so the wrap has to restate what descendants inherit.
+  // font-size is exact as computed px. line-height is NOT: computed style
+  // hands back the used px value even when the author wrote a unitless
+  // ratio, and a baked "25.2px" then applies to every smaller-font line in
+  // the clone, growing it past the measured height and cropping the bottom.
+  // So take the authored value from the CSSOM when there is one.
+  function authoredLineHeight() {
+    var v = '';
+    function walk(rules) {
+      Array.prototype.forEach.call(rules, function (r) {
+        if (r.cssRules) {                          // @media / @supports …
+          if (r.media && !matchMedia(r.media.mediaText).matches) return;
+          walk(r.cssRules); return;
+        }
+        if (!r.style || !r.selectorText || !r.style.lineHeight) return;
+        try { if (document.body.matches(r.selectorText)) v = r.style.lineHeight; }
+        catch (e) {}
+      });
+    }
+    try {
+      Array.prototype.forEach.call(document.styleSheets, function (sh) {
+        try { walk(sh.cssRules); } catch (e) {}
+      });
+    } catch (e) {}
+    return v;
+  }
+  function bodyWrapCss() {
+    var c = getComputedStyle(document.body);
+    return '.__xbody{font-family:' + c.fontFamily +
+      ';font-size:' + c.fontSize +
+      ';color:' + c.color +
+      ';line-height:' + (authoredLineHeight() || c.lineHeight) +
+      ';background:' + BG + ';margin:0}';
+  }
+  // Symbols referenced by <use href="#id"> live in the page-top sprite,
+  // which is not part of the clone; copy the ones actually used into the
+  // capture so icons and particles render instead of exporting blank.
+  function spriteFor(clone) {
+    var ids = {}, XL = 'http://www.w3.org/1999/xlink';
+    Array.prototype.forEach.call(clone.querySelectorAll('use'), function (u) {
+      var h = u.getAttribute('href') || u.getAttributeNS(XL, 'href');
+      if (h && h.charAt(0) === '#') ids[h.slice(1)] = 1;
+    });
+    var keys = Object.keys(ids);
+    if (!keys.length) return null;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+    var n = 0;
+    keys.forEach(function (k) {
+      var s = document.getElementById(k);
+      if (s) { svg.appendChild(s.cloneNode(true)); n++; }
+    });
+    return n ? svg : null;
+  }
+  function snap(el, label, whole) {
+    var r = el.getBoundingClientRect();
+    var w = Math.ceil(r.width), h = Math.ceil(el.scrollHeight || r.height);
+    // a hidden or collapsed target would give a 0px canvas → null blob →
+    // a misleading "too big" toast; say what actually happened
+    if (!w || !h) { toast('这一块现在不可见,先滚到它再试'); return; }
+    var clone = el.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('.no-export'),
+      function (n) { n.remove(); });
+    var holder = document.createElement('div');
+    holder.className = '__xbody';
+    holder.style.width = w + 'px';
+    var sprite = spriteFor(clone);
+    if (sprite) holder.appendChild(sprite);
+    holder.appendChild(clone);
+    var css = styleText();
+    // size from the clone, not the live element: mount it off-screen with the
+    // capture CSS for one layout pass, read its height, unmount. Same fonts,
+    // same frozen viewport, minus the .no-export rows the live number counts.
+    (function () {
+      var mst = document.createElement('style'); mst.textContent = XCSS;
+      holder.style.cssText = 'position:absolute;left:-100000px;top:0;width:' + w + 'px;visibility:hidden';
+      document.head.appendChild(mst); document.body.appendChild(holder);
+      var mh = Math.ceil(Math.max(holder.scrollHeight, holder.getBoundingClientRect().height));
+      holder.remove(); mst.remove();
+      holder.style.cssText = ''; holder.style.width = w + 'px';
+      if (mh) h = mh;
+    })();
+    var xml = new XMLSerializer().serializeToString(holder);
+    function svgAt(hh) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w +
+        '" height="' + hh + '"><foreignObject width="100%" height="100%">' +
+        '<div xmlns="http://www.w3.org/1999/xhtml"><style>' + css +
+        '</style>' + xml + '</div></foreignObject></svg>';
+    }
+    // The SVG image can lay this same markup out TALLER than the live page
+    // (font fallback / line wrapping differ inside an SVG image: measured
+    // +5-7% overall on CJK-prose whole pages, up to +40% inside dense note
+    // sections), and a foreignObject clips silently at the height attribute
+    // — that is how zine/splash whole-page exports lost their appendix /
+    // colophon / end-card tail while every bottom-anchored probe kept
+    // showing plausible prose (2026-09-01). The live h is a floor, not the
+    // truth. So: rasterise once with 35% headroom, find the lowest inked
+    // row on a 64px-wide thumbnail (vs the BG fill; the tolerance eats
+    // antialiasing), then raster the real canvas at that height. Ink clear
+    // of the h floor takes the pre-fix code path — same-run output is
+    // byte-identical to the unfixed engine (rasterisation itself jitters
+    // across runs); ink at or past the floor grows the canvas instead of
+    // vanishing. measure_clone cannot see this: it measures HTML layout,
+    // and the growth only exists inside the SVG.
+    var pad = Math.max(1200, Math.ceil(h * 0.35));
+    function inkBottom(im, hh) {
+      var pw = 64, ph = Math.max(1, Math.round(hh * pw / w));
+      var bc = document.createElement('canvas'); bc.width = bc.height = 1;
+      var bx = bc.getContext('2d'); bx.fillStyle = BG; bx.fillRect(0, 0, 1, 1);
+      var bp = bx.getImageData(0, 0, 1, 1).data;
+      var pc = document.createElement('canvas'); pc.width = pw; pc.height = ph;
+      var px = pc.getContext('2d');
+      px.fillStyle = BG; px.fillRect(0, 0, pw, ph);
+      px.drawImage(im, 0, 0, pw, ph);
+      var d = px.getImageData(0, 0, pw, ph).data;
+      // summed-RGB threshold below eats antialiasing, but ink covering
+      // ≲4% of a ~19px probe cell can read as background — a theme whose
+      // tail ends in a lone tiny or near-invisible mark stays clipped;
+      // keep real tails inked (see the tail bar in references/themes.md)
+      for (var y = ph - 1; y >= 0; y--)
+        for (var x = 0; x < pw; x++) {
+          var i = (y * pw + x) * 4;
+          if (Math.abs(d[i] - bp[0]) + Math.abs(d[i + 1] - bp[1]) +
+              Math.abs(d[i + 2] - bp[2]) > 24)
+            return Math.ceil((y + 1) * (hh / ph));
+        }
+      return 0;
+    }
+    var img = new Image();
+    img.onload = function () {
+      var bottom = 0;
+      // a probe failure must never kill the export — fall back to live h
+      try { bottom = inkBottom(img, h + pad); } catch (e) {}
+      // Grow ONLY when ink actually reaches the h floor (the probe's
+      // ~w/64-px row quantisation only ever rounds the detected bottom
+      // DOWN the page, so growth can also trigger for ink ending within
+      // ~a probe row + 8px of h — extra paper, never a clip): a page
+      // whose ink stops clear of that band fits as-is and takes the
+      // pre-fix code path. When it does grow, +140px keeps a little
+      // paper under the text.
+      var fh = bottom > h - 8 ? Math.min(h + pad, bottom + 140) : h;
+      // Scale: 2x keeps a module crisp; a whole-page capture is thousands
+      // of px tall, so the caps below decide instead. 30000 stays inside
+      // Chrome's 32767-per-side ceiling and keeps a long page readable (a
+      // tighter cap shrinks the width until the body text turns to mush).
+      // Area budget: a module can afford a crisp 2x, but a whole-page
+      // canvas of tens of millions of px makes toBlob hand back null on
+      // real machines (46M px died here). Staying near 32M lands the first
+      // attempt and keeps the long image ~1300px wide — wide enough to
+      // read the body text.
+      var budget = whole ? 3.2e7 : 2.6e8;
+      var scale = Math.min(2, 2600 / w, 30000 / fh,
+        Math.sqrt(budget / (w * fh)));
+      if (scale < 0.2) { toast('这一块太大,换小一点的区块试试'); return; }
+      // Format: a day module stays lossless PNG (2400×~2500 ≈ 6M px, a few
+      // MB). Anything past 12M px — the whole page, or a long appendix
+      // block (Zine's is 2400×11568 = 25 MB as PNG, unshareable) — goes
+      // JPEG 0.92, same readable width at a tenth of the size. Day blocks
+      // top out around 2400×4100 ≈ 10M px, so the threshold never touches
+      // them.
+      var jpeg = whole || (w * scale * fh * scale > 1.2e7);
+      var img2 = new Image();
+      function draw(sc, retried) {
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * sc); c.height = Math.round(fh * sc);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = BG; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img2, 0, 0, c.width, c.height);
+        try {
+          c.toBlob(function (b) {
+            // an over-budget canvas yields a null blob rather than throwing
+            // — halve once and try again before giving up on the user
+            if (!b) {
+              if (!retried) { draw(sc / 2, true); return; }
+              toast('生成失败:内容太大,试试单块保存'); return;
+            }
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = '潍坊山西自驾 · 12-05 — 12-11 ｜ 7天6晚2026-' + THEME + '-' + label +
+              (jpeg ? '.jpg' : '.png');
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            toast('已保存 · ' + label);
+          }, jpeg ? 'image/jpeg' : 'image/png', jpeg ? 0.92 : undefined);
+        } catch (e) {
+          if (!retried) { draw(sc / 2, true); return; }
+          toast('生成失败:' + e.message);
+        }
+      }
+      img2.onload = function () { draw(scale, false); };
+      img2.onerror = function () { toast('生成失败:浏览器不支持,换 Chrome 试试'); };
+      img2.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(fh));
+    };
+    img.onerror = function () { toast('生成失败:浏览器不支持,换 Chrome 试试'); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(h + pad));
+  }
+  var tEl = null, tTimer = null;
+  function toast(msg) {
+    if (!tEl) {
+      tEl = document.createElement('div');
+      tEl.className = 'no-export';
+      tEl.style.cssText = 'position:fixed;left:50%;bottom:34px;translate:-50% 0;' +
+        'background:rgba(20,16,12,.88);color:#f5efe2;padding:9px 18px;' +
+        'border-radius:99px;font-size:13px;z-index:999;letter-spacing:.08em;' +
+        'pointer-events:none;opacity:0;transition:opacity .25s';
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg; tEl.style.opacity = 1;
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { tEl.style.opacity = 0; }, 2600);
+  }
+  addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.xbtn');
+    if (!b) return;
+    ev.preventDefault();
+    if (b.hasAttribute('data-x-page')) {
+      // module-only themes ship PAGE_ROOT="" — querySelector('') throws
+      if (!PAGE_ROOT) { toast('这一版只支持单块保存'); return; }
+      var root = document.querySelector(PAGE_ROOT);
+      if (root) { toast('长图生成中,几秒钟…'); setTimeout(function () { snap(root, '整页', true); }, 60); }
+      return;
+    }
+    var sel = b.getAttribute('data-x-for');
+    var el = sel ? document.querySelector(sel) : null;
+    if (el) snap(el, b.getAttribute('data-x-label') ||
+                 el.getAttribute('data-export') || '模块');
+  }, false);
+})();
+
+</script>
+<div id="mausbot-badge" style="all:initial;position:fixed!important;right:12px!important;bottom:12px!important;z-index:2147483647!important;font:12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif!important;color:#333!important;background:rgba(255,255,255,.94)!important;border:1px solid rgba(0,0,0,.12)!important;border-radius:999px!important;padding:5px 10px!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important"><a href="https://mausbot.com/?ref=page" target="_blank" rel="noopener" style="color:inherit!important;text-decoration:none!important;font:inherit!important">Made with MausBot</a><span style="opacity:.5!important;padding:0 6px!important">·</span><a href="/_mausbot/report" style="color:inherit!important;text-decoration:none!important;font:inherit!important;opacity:.7!important">Report</a></div><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4e985a3c36f34f6daf76310bce6aa670","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
