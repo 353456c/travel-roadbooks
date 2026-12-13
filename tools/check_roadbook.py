@@ -99,12 +99,15 @@ def check(plan, routes_only=False):
             departure = clock(day["depart"])
             eta = departure + int(drive + number(day["otherMinutes"], True))
             compare(tag + " 停车时刻", day["park"], f"{eta//60:02d}:{eta%60:02d}")
-            margin = clock(day["sunset"]) - eta
-            if margin <= 0:
-                errors.append(tag + " 无法在日落前停车")
-            elif margin < number(day.get("buffer", 30), True):
-                errors.append(f"{tag} 日落前只余 {margin} 分钟，低于预留")
-            details.append(f"{tag} {dist} km，驾驶 {drive} 分，停车后到日落余 {margin} 分")
+            if not day.get("sunset"):
+                errors.append(tag + " 日落待核，暂不能确认收车余量")
+            else:
+                margin = clock(day["sunset"]) - eta
+                if margin <= 0:
+                    errors.append(tag + " 无法在日落前停车")
+                elif margin < number(day.get("buffer", 30), True):
+                    errors.append(f"{tag} 日落前只余 {margin} 分钟，低于预留")
+                details.append(f"{tag} {dist} km，驾驶 {drive} 分，停车后到日落余 {margin} 分")
         else:
             details.append(tag + " 今日不挪车")
         h, c, other = (number(day[key]) for key in ("highway", "city", "other"))

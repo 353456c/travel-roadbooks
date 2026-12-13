@@ -124,7 +124,7 @@
         if (plan.demo) {
           btn(parent,label,()=>{note='模拟目的地 · '+stop.name+'（演示不打开地图）';draw();},primary);
         } else if (validLink(stop.url)) {
-          const link=add(parent,'a',stop.url.includes('/search?')?'搜索地点 · '+stop.name:label,primary?'tm-on':'');
+          const link=add(parent,'a',stop.url.includes('/search?')?(label==='返回酒店'?'返回酒店 · 搜索':'搜索地点 · '+stop.name):label,primary?'tm-on':'');
           link.href=stop.url;
         } else {
           add(parent,'span',stop.name+' · 无公开导航','tm-sub');
