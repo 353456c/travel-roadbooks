@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>南丹三日｜贵阳出发 · 自驾路书</title>
+<style>
+  :root {
+    --paper:#f6efe3; --ink:#3f3a33; --muted:#6B6355; --terracotta:#A6472A;
+    --teal:#3F6E67; --card:#fffaf1; --line:#d8cdb9; --sand:#efe4cf;
+    --terracotta-lite:#c46f4f;   /* decorative only: rules, bars, display type */
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--paper); color:var(--ink);
+    font-family:"Songti SC","Noto Serif SC",Georgia,serif; }
+  a { color:var(--teal); }
+  .mini { font-size:12px; color:var(--muted); line-height:1.7; }
+  .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.75;
+    stroke-linecap:round; stroke-linejoin:round; vertical-align:-0.125em; }
+  :focus-visible { outline:3px solid var(--terracotta); outline-offset:3px; border-radius:4px; }
+  .mcard:focus-visible, .chips a:focus-visible { outline-offset:4px; }
+  .rownav { display:inline-flex; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; margin:-13px -8px -13px 0; color:var(--teal);
+    vertical-align:middle; }
+  .rownav .ic { width:14px; height:14px; }
+  .ic.warn { color:var(--terracotta); }
+  h2.sec .ic { width:22px; height:22px; color:var(--terracotta); margin-right:4px;
+    stroke-dasharray:100; stroke-dashoffset:100; }
+  h2.sec.in .ic { stroke-dashoffset:0;
+    transition:stroke-dashoffset 1.3s ease .15s; }
+
+  .progress { position:fixed; top:0; left:0; height:3px; width:100%;
+    background:var(--terracotta-lite); transform-origin:0 50%; transform:scaleX(0); z-index:50; }
+  @supports (animation-timeline: scroll()) {
+    .progress { animation:grow linear both; animation-timeline:scroll(root); }
+    @keyframes grow { to { transform:scaleX(1); } }
+  }
+
+  /* ---------- cover ---------- */
+  .cover { position:relative; min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column; }
+  .cover-art { position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center 78%; }
+  /* bottom scrim doubles as the menu strip's backing — it lives on the cover
+     (full width, never scrolls), NOT on the scrollable .menu, so there is no
+     seam where the first viewport-width of ::before used to end */
+  .cover::after { content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(246,239,227,0) 54%, rgba(246,239,227,.55) 80%,
+      rgba(246,239,227,.86) 93%, var(--paper) 100%);
+    pointer-events:none; }
+  /* the title lives in the TOP 40% of the cover — the bottom scrim never reached it */
+  .cover::before { content:""; position:absolute; inset:0 0 auto 0; height:58%; z-index:1;
+    pointer-events:none;
+    background:linear-gradient(180deg, rgba(246,239,227,.92) 0%, rgba(246,239,227,.74) 40%,
+      rgba(246,239,227,0) 100%); }
+  .cover-txt { position:relative; z-index:3; text-align:center;
+    padding-top:clamp(48px,14vh,140px); }
+  .eyebrow { font-size:clamp(12px,1.5vw,16px); letter-spacing:.5em; color:#8f3a22;
+    font-family:inherit; }
+  .cover-txt h1 { font-size:clamp(56px,10vw,124px); font-weight:700; letter-spacing:.14em;
+    margin:14px 0 10px; color:#8f3a22; text-indent:.14em; }
+  .en-title { font-size:clamp(11px,1.3vw,14px); letter-spacing:.46em; color:#33635c;
+    font-family:inherit; margin-bottom:10px; text-indent:.46em; }
+  .quote { font-size:clamp(11px,1.3vw,13px); color:#5a5248;
+    margin-bottom:14px; letter-spacing:.12em; }
+  .subtitle { font-size:clamp(12px,1.6vw,16px); color:#5a5248;
+    letter-spacing:.24em; }
+  .subtitle::before, .subtitle::after { content:"——"; color:var(--terracotta);
+    opacity:.6; margin:0 12px; }
+
+  .menu { position:relative; z-index:2; margin-top:auto; display:flex; gap:14px;
+    overflow-x:auto; padding:26px clamp(16px,4vw,56px) 84px;
+    scroll-snap-type:x proximity; scrollbar-width:none; }
+  .menu::-webkit-scrollbar { display:none; }
+  .mcard { flex:0 0 138px; scroll-snap-align:start;
+    background:none; border:0; border-radius:0; padding:10px 8px 8px;
+    backdrop-filter:none; -webkit-backdrop-filter:none;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px;
+    text-decoration:none; color:var(--ink); box-shadow:none;
+    transition:transform .18s ease; }
+  .mcard:hover { transform:translateY(-6px) rotate(-.6deg); }
+  .mcard:hover img { filter:drop-shadow(0 12px 12px rgba(63,58,51,.45)); }
+  .mcard img { max-height:64px; max-width:86%;
+    filter:drop-shadow(0 6px 8px rgba(63,58,51,.4)); }
+  .mcard.feature { flex-basis:170px; }
+  .mcard.feature img { max-height:84px; }
+  .mcard.aux { justify-content:center; text-align:center; }
+  .m-day { font-size:10px; letter-spacing:.14em; color:var(--teal);
+    font-family:inherit; }
+  .m-city { font-size:14px; font-weight:700; position:relative; padding-bottom:6px; }
+  .m-city::after { content:""; position:absolute; left:50%; bottom:0; translate:-50% 0;
+    width:22px; border-bottom:2px solid var(--terracotta); }
+
+  .cue { position:absolute; bottom:24px; left:50%; translate:-50% 0; z-index:3;
+    width:36px; height:36px; border:1.6px solid var(--terracotta); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(253,246,233,.8); animation:bob 1.9s ease-in-out infinite; }
+  @keyframes bob { 50% { transform:translateY(7px); } }
+
+  /* ---------- sticky chips ---------- */
+  .chips { position:sticky; top:0; z-index:40; display:flex; gap:8px; overflow-x:auto;
+    scrollbar-width:none; padding:10px clamp(14px,3vw,28px);
+    background:rgba(246,239,227,.93); backdrop-filter:blur(5px);
+    border-bottom:1px solid var(--line); }
+  .chips::-webkit-scrollbar { display:none; }
+  /* tabbed page edges, the way a book indexes itself — no capsules */
+  .chips a { flex:0 0 auto; font-size:12px; padding:9px 14px; min-height:44px;
+    display:inline-flex; align-items:center; border:0;
+    border-bottom:2px solid transparent; color:var(--muted); text-decoration:none;
+    background:none; }
+  .chips a:hover { color:var(--ink); }
+  .chips a.active { color:var(--terracotta); font-weight:700;
+    border-bottom-color:var(--terracotta); background:none; }
+  .chip-home { color:var(--terracotta) !important; }
+
+  /* ---------- day sections ---------- */
+  section[id], h2[id] { scroll-margin-top:52px; }
+  .day { padding-bottom:30px; position:relative; overflow:hidden; }
+  .day-bg { position:absolute; z-index:0; top:clamp(230px,32%,360px);
+    max-width:clamp(300px,34vw,520px); max-height:460px; width:auto; height:auto;
+    opacity:.15; pointer-events:none; user-select:none; }
+  .day-bg.side-l { left:max(-40px, calc(50% - 800px)); rotate:-6deg; }
+  .day-bg.side-r { right:max(-40px, calc(50% - 800px)); rotate:6deg; }
+  .plate { position:relative; z-index:1; overflow:hidden;
+    border-top:1px dashed var(--line); border-bottom:1px dashed var(--line);
+    padding:36px clamp(18px,7vw,110px); display:flex; align-items:center;
+    gap:clamp(22px,4vw,44px); margin-bottom:30px; }
+  .tint1 .plate { background:rgba(196,111,79,.09); }
+  .tint2 .plate { background:rgba(109,154,148,.11); }
+  .tint3 .plate { background:rgba(214,177,96,.13); }
+  .tint0 .plate { background:var(--sand); }
+  .ghost { position:absolute; right:clamp(4px,3vw,44px); top:50%; translate:0 -50%;
+    font-size:clamp(96px,15vw,190px); font-weight:700; color:transparent;
+    -webkit-text-stroke:2.5px rgba(253,246,233,.9); paint-order:stroke;
+    font-family:inherit; pointer-events:none; }
+  @supports not (-webkit-text-stroke:1px black) {
+    .ghost { color:rgba(253,246,233,.55); }
+  }
+  /* the art is an object in the world, not a matted print in a frame */
+  .polaroid { flex:0 0 auto; background:none; padding:0; border:0; box-shadow:none; }
+  .polaroid img { display:block; max-height:132px; max-width:172px;
+    filter:drop-shadow(0 12px 12px rgba(63,58,51,.26)); }
+  .polaroid.t0 { rotate:2deg; }
+  .polaroid.t1 { rotate:-2deg; }
+  .day-no { font-size:11px; letter-spacing:.2em; color:var(--teal);
+    font-family:inherit; }
+  .theme { color:var(--terracotta); }
+  .plate-txt h2 { font-size:clamp(24px,3vw,32px); letter-spacing:.1em; margin:6px 0; }
+  .label { font-size:13.5px; color:var(--muted); max-width:34em; }
+  .sun { font-size:12px; color:var(--muted); }
+
+  .day-body { max-width:1120px; margin:0 auto; padding:0 clamp(16px,3vw,32px);
+    position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1fr) 15.5rem; column-gap:2.8rem; }
+  .tl, .margin-rail { min-width:0; }
+  .tl { position:relative; padding-left:20px; }
+  .tl::before { content:""; position:absolute; left:3px; top:10px; bottom:10px;
+    border-left:2px dashed var(--line); }
+  .tl-row { position:relative; display:flex; gap:14px; padding:8px 8px;
+    border-bottom:1px dashed rgba(216,205,185,.55); border-radius:0; }
+  .tl-row:last-of-type { border-bottom:none; }
+  .tl-row::before { content:""; position:absolute; left:-21px; top:15px; width:8px; height:8px;
+    border-radius:50%; background:var(--terracotta); border:2px solid var(--paper); }
+  .k-hop::before { background:var(--teal) !important; width:6px; height:6px; }
+  .k-meal::before { background:var(--sand) !important; border-color:var(--terracotta); }
+  .k-free::before { background:var(--line) !important; }
+  /* a book sets its times as marginalia: right-ranged, lining figures, no pill */
+  .tl-t { flex:0 0 104px; font-size:12.5px; font-weight:400; color:var(--terracotta);
+    text-align:right; padding-top:3px; letter-spacing:.02em;
+    font-variant-numeric:lining-nums tabular-nums; }
+  .tl-what { font-size:13.5px; line-height:1.8; flex:1 1 0; min-width:0;
+    overflow-wrap:anywhere; position:relative; padding-right:26px; }
+  .tl-what::after { content:""; position:absolute; right:0; top:4px; width:16px; height:16px;
+    background-repeat:no-repeat; background-size:contain; opacity:.75; }
+  .k-anchor .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2010c0%204.993-5.539%2010.193-7.399%2011.799a1%201%200%200%201-1.202%200C9.539%2020.193%204%2014.993%204%2010a8%208%200%200%201%2016%200%22%20/%3E%0A%20%20%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%223%22%20/%3E%3C/svg%3E"); }.k-meal .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%202v7c0%201.1.9%202%202%202h4a2%202%200%200%200%202-2V2%22%20/%3E%0A%20%20%3Cpath%20d%3D%22M7%202v20%22%20/%3E%0A%20%20%3Cpath%20d%3D%22M21%2015V2a5%205%200%200%200-5%205v6c0%201.1.9%202%202%202h3Zm0%200v7%22%20/%3E%3C/svg%3E"); }.k-hop .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%20/%3E%0A%20%20%3Cpath%20d%3D%22m12%205%207%207-7%207%22%20/%3E%3C/svg%3E"); }.k-free .tl-what::after { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236d9a94%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20.985%2012.486a9%209%200%201%201-9.473-9.472c.405-.022.617.46.402.803a6%206%200%200%200%208.268%208.268c.344-.215.825-.004.803.401%22%20/%3E%3C/svg%3E"); }
+  .k-hop .tl-t { color:var(--teal); font-weight:400; }
+  .k-hop .tl-what { color:#5d7a75; font-size:12.5px; }
+  .k-meal { background:rgba(239,228,207,.6); }
+  .k-free .tl-what { color:var(--muted); font-style:italic; }
+  .est { font-size:9px; color:var(--muted); vertical-align:super; }
+  .price { color:var(--muted); font-size:12px; }
+  /* no pills in a book — annotations are bracketed, and the pinned one is
+     simply underscored in the accent ink */
+  /* an inline annotation wraps with the sentence it annotates */
+  .chip { display:inline; font-size:11.5px; color:var(--terracotta);
+    margin-left:6px; letter-spacing:.04em; }
+  .chip::before { content:"〔"; }
+  .chip::after { content:"〕"; }
+  .chip-filled { font-weight:700;
+    border-bottom:2px solid var(--terracotta); padding-bottom:1px; }
+  .hoplinks { margin-top:12px; font-size:12px; color:var(--muted); }
+  .hoplinks summary { cursor:pointer; list-style:none; display:flex;
+    align-items:center; gap:10px; padding:10px 0 0; border:0;
+    border-top:1px solid var(--line); user-select:none; min-height:44px; }
+  .hoplinks summary::after { content:""; flex:1 1 auto; height:1px;
+    background:var(--line); }
+  .hoplinks summary::-webkit-details-marker { display:none; }
+  .hoplinks .chev { transition:transform .25s ease; }
+  .hoplinks[open] .chev { transform:rotate(180deg); }
+  .hop-btns { padding-top:8px; }
+  .map-embed { margin-top:10px; border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; background:var(--sand); }
+  .map-embed iframe { display:block; width:100%; height:320px; border:0; }
+  .map-ph { padding:20px; font-size:12px; color:var(--muted); text-align:center; }
+  .hoplinks a { display:inline-flex; align-items:center; justify-content:center;
+    min-width:44px; min-height:44px; padding:0 8px; margin:2px; text-decoration:none;
+    border:0; border-bottom:1px solid var(--teal); }
+  .hoplinks a::before { content:"["; opacity:.5; margin-right:1px; }
+  .hoplinks a::after { content:"]"; opacity:.5; margin-left:1px; }
+
+  .margin-rail { display:flex; flex-direction:column; gap:14px; align-content:start; }
+  .note-card { position:relative; background:var(--card); border:1px solid var(--line);
+    border-radius:3px; padding:14px 13px 11px; font-size:12px; color:var(--muted);
+    line-height:1.75; rotate:.6deg;
+    box-shadow:0 8px 18px -12px rgba(63,58,51,.4); }
+  .note-card:nth-child(even) { rotate:-.6deg; background:#fbf6ea; }
+  .note-card:nth-child(3n) { background:rgba(109,154,148,.08); }
+  .note-card::before { content:""; position:absolute; top:-7px; left:50%; translate:-50% 0;
+    width:44px; height:14px; background:rgba(109,154,148,.35); rotate:-2deg; }
+  .note-card b { color:var(--ink); font-size:12.5px; display:inline-block;
+    border-bottom:2px solid rgba(196,111,79,.5); padding-bottom:2px; margin-bottom:4px; }
+  .note-card p { margin-top:4px; }
+
+  /* ---------- appendix ---------- */
+  .appendix { max-width:900px; margin:0 auto; padding:0 clamp(16px,3vw,32px); }
+  .appendix.wide { max-width:1120px; }
+  h2.sec { margin:56px 0 16px; font-size:20px; letter-spacing:.12em;
+    border-left:4px solid var(--terracotta); padding-left:12px; }
+  .leg { padding:9px 0; border-bottom:1px dashed var(--line); font-size:13.5px; }
+  .hotel { background:none; border:0; border-top:2px solid var(--terracotta);
+    border-radius:0; padding:14px 0 0; margin-top:22px; }
+  .hotel h3 { font-size:15px; margin-bottom:4px; }
+  .hotel ul { margin:8px 0 0 18px; font-size:13px; }
+  /* ledger, not card: ink on paper, hairline rules, flush with the heading */
+  table { width:100%; border-collapse:collapse; font-size:13px; background:none; }
+  th,td { border:0; border-bottom:1px solid var(--line); padding:10px 20px 10px 0;
+    text-align:left; vertical-align:top; line-height:1.65;
+    font-variant-numeric:tabular-nums; }
+  th:last-child, td:last-child { padding-right:0; }
+  th { background:none; border-bottom:2px solid var(--terracotta);
+    font-size:11px; font-weight:700; letter-spacing:.18em; color:var(--muted);
+    padding-bottom:8px; }
+  table.budget th:nth-child(1) { width:37%; }
+  table.budget th:nth-child(2) { width:31%; }
+  table.budget td:nth-child(2) { color:#7a4530; }
+  /* accounting close: single rule above, double rule below — no tinted block */
+  tr.total td { background:none; font-weight:700; font-size:13.5px;
+    border-top:2px solid var(--terracotta);
+    border-bottom:4px double var(--terracotta); padding:12px 20px 11px 0; }
+  ol { margin-left:20px; font-size:13.5px; }
+  ol li { margin-top:10px; line-height:1.7; }
+  ul.warn { margin-left:20px; font-size:13px; color:#8a5a3c; }
+  ul.warn li { margin-top:6px; line-height:1.7; }
+  .brief-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+    column-gap:2.8rem; row-gap:30px; }
+  .brief-card { background:none; border:0; border-top:2px solid var(--terracotta);
+    border-radius:0; padding:12px 0 0; }
+  .brief-card h3 { font-size:14px; margin-bottom:6px; color:var(--terracotta); }
+  .brief-card p { font-size:12.5px; line-height:1.8; color:var(--muted); }
+  details { font-size:12.5px; color:var(--muted); margin-top:6px; }
+  details summary { cursor:pointer; }
+  details p { padding:6px 2px 2px 14px; line-height:1.8; }
+
+  /* ---------- export actions ---------- */
+  /* still the 〔…〕annotation voice of the page — no capsule, no button
+     chrome, same serif, same 12px. What makes it findable is the theme's own
+     printing: a gold tint block laid under the note like a highlighter pass
+     that ran out of ink at both ends, with the terracotta plate deliberately
+     mis-registered a hair below it. Hover deepens the ink and pulls the two
+     plates into register. It rides in normal flow at the end of the day
+     block — never over the plate, where it used to sit inside the .ghost. */
+  .xrow { max-width:1120px; margin:12px auto 0; padding:0 clamp(16px,3vw,32px);
+    display:flex; justify-content:flex-end; position:relative; z-index:2; }
+  .xrow.narrow { max-width:900px; }
+  .xbtn { position:relative; isolation:isolate;
+    display:inline-flex; align-items:center; min-height:44px;
+    background:none; border:0; border-radius:0; padding:0 13px;
+    font-family:inherit; font-size:12px; letter-spacing:.1em;
+    color:#7A3418; cursor:pointer; text-decoration:none; }
+  /* the highlighter pass — a swipe, not a chip: the clip-path wedge keeps the
+     ends slanted and the top edge un-level, and the ink runs out at both ends */
+  .xbtn::before { content:""; position:absolute; z-index:-1; left:0; right:0;
+    top:50%; height:1.95em; translate:0 -50%; rotate:-.9deg;
+    background:linear-gradient(97deg, rgba(214,177,96,0) 0%, rgba(214,177,96,.74) 6%,
+      rgba(220,187,114,.5) 48%, rgba(212,173,88,.76) 90%, rgba(214,177,96,.04) 100%);
+    clip-path:polygon(1.2% 14%, 99.2% 3%, 98.4% 90%, .6% 99%);
+    transition:background .22s ease, rotate .22s ease; }
+  /* the terracotta plate, printed off-register under the gold one */
+  .xbtn::after { content:""; position:absolute; z-index:-2; left:3px; right:-3px;
+    top:50%; height:1.95em; translate:0 calc(-50% + 3.5px); rotate:-.9deg;
+    background:rgba(166,71,42,.22);
+    clip-path:polygon(1.2% 14%, 99.2% 3%, 98.4% 90%, .6% 99%);
+    transition:background .22s ease, translate .28s ease, rotate .22s ease; }
+  /* hover deepens the ink and pulls the two plates into register */
+  .xbtn:hover::before, .xbtn:focus-visible::before { rotate:0deg;
+    background:linear-gradient(97deg, rgba(214,177,96,.08) 0%, rgba(213,170,74,.92) 6%,
+      rgba(223,190,116,.72) 48%, rgba(211,168,72,.94) 90%, rgba(214,177,96,.1) 100%); }
+  .xbtn:hover::after, .xbtn:focus-visible::after { rotate:0deg;
+    translate:0 calc(-50% + 1.5px); background:rgba(166,71,42,.34); }
+  .backmatter { position:relative; max-width:1120px; margin:0 auto; }
+  .chips a.xbtn-page { margin-left:auto; border-bottom:0; color:#7A3418;
+    padding:0 11px; min-width:44px; }
+
+  .endcap { text-align:center; margin:64px auto 8px; max-width:640px; padding:0 18px; }
+  .endcap img { max-height:150px; filter:drop-shadow(0 8px 8px rgba(63,58,51,.18)); }
+  .endcap p { font-size:15px; color:var(--ink); margin-top:14px; rotate:-1.5deg; }
+  .endcap .fine { font-size:12px; color:var(--muted); rotate:none; margin-top:8px; }
+  footer { margin:40px auto 60px; max-width:760px; font-size:11.5px; color:var(--muted);
+    text-align:center; font-family:inherit; line-height:2;
+    padding:0 18px; }
+
+  .js .reveal { opacity:0; transform:translateY(18px); filter:blur(2.5px);
+    transition:opacity .6s ease, transform .6s ease, filter .7s ease; }
+  .reveal.in { opacity:1; transform:none; filter:none; }
+  @media (prefers-reduced-motion:reduce) {
+    .reveal { opacity:1; transform:none; filter:none; transition:none; }
+    h2.sec .ic { stroke-dashoffset:0; transition:none; }
+    .cue { animation:none; }
+    html { scroll-behavior:auto; }
+  }
+
+  @media (max-width:1023px) {
+    .day-bg { display:block; position:relative; inset:auto; width:100%;
+      max-width:none; max-height:190px; object-fit:cover; opacity:.5; rotate:none;
+      margin:0 0 -22px; -webkit-mask-image:linear-gradient(180deg,#000 52%,transparent);
+      mask-image:linear-gradient(180deg,#000 52%,transparent); }
+  }
+  @media (max-width:1199px) {
+    .day-body { grid-template-columns:minmax(0,1fr); }
+    .margin-rail { flex-direction:row; flex-wrap:wrap; margin-top:16px; }
+    .note-card { flex:1 1 240px; rotate:0deg !important; }
+  }
+  @media (max-width:760px) {
+    .cover-txt { padding-top:16vh; }
+    .subtitle::before, .subtitle::after { display:none; }
+    .subtitle { letter-spacing:.14em; }
+    .plate { flex-direction:column; text-align:center; gap:16px; padding:28px 18px; }
+    .label { max-width:none; }
+    .ghost { font-size:100px; right:4px; }
+    .tl-row { flex-direction:row; gap:10px; padding:10px 4px; }
+    .tl-t { flex:0 0 58px; font-size:11px; padding-top:3px; }
+    .tl-what { padding-right:0; }
+    .tl-what::after { display:none; }
+    .brief-grid { grid-template-columns:1fr; }
+  }
+
+  @media print {
+    .progress, .cue, .chips, .day-bg, .hoplinks, .xbtn, .xrow { display:none; }
+    h2.sec .ic { stroke-dashoffset:0; }
+    .reveal { filter:none; }
+    .cover { min-height:auto; }
+    .cover-art { position:static; height:200px; width:100%; }
+    .cover::after, .cover::before { display:none; }
+    .menu { display:none; }
+    .reveal { opacity:1; transform:none; }
+    .day { break-inside:avoid-page; }
+    .plate { background:none !important; }
+    .chip-filled { color:var(--ink); background:none; border:1px solid var(--terracotta); }
+    .reveal { opacity:1; transform:none; filter:none; }
+  }
+
+[hidden]{display:none!important}html{scroll-padding-top:68px} .box,.xtra,.road{font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.78;letter-spacing:.015em;color:#323f39;overflow-wrap:anywhere}
+.box,.xtra{max-width:790px;margin:20px auto;padding:0 18px}.road,.slip{padding:13px 17px;border:1px solid #d4c8b3;border-radius:13px;background:#fffaf0;margin:12px 0}.star{border-left:4px solid #af492e;background:#fff6df}.star strong,.red{color:#9a351d}
+summary{cursor:pointer;color:#205a54;font-weight:700}.road p,.slip p{margin:6px 0}.road img{display:block;width:100%;max-width:580px;margin:14px auto 4px;height:auto}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box h3,.xtra h3{font:700 21px/1.6 "STSong","Noto Serif CJK SC",serif;color:#853e29;margin:18px 0 9px}
+.box a,.box button,.box input,.xtra a,.xtra button,#goMode{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;font:600 14px/1.42 -apple-system,"PingFang SC",sans-serif;color:#246460;border:1px solid #6d9991;background:#fffeed;padding:8px 12px;border-radius:10px;text-decoration:none;margin:4px 3px 4px 0;min-height:42px;cursor:pointer;max-width:100%}
+#goMode,.box .primary,.xtra .primary{color:white;background:#22594f;border-color:#22594f}
+#goMode{margin:16px auto 5px;padding:11px 24px;letter-spacing:.12em;box-shadow:0 3px 12px #20473233}
+.box .sub,.xtra .sub,.road .sub{font-size:13px;color:#56655e}.cash{display:flex;justify-content:space-between;color:#1e504b;font-weight:bold;margin-top:8px;border-top:1px dashed #cec8b6;padding-top:7px}.chips{z-index:55}
+#travel-mode{text-align:center}#travel-mode>.tm-on{display:none}.tl-what,.note-card p{line-height:1.82}.label,.sun{line-height:1.8}.plate-txt{min-width:0}
+.quote{color:#43504a}.day .xtra{margin-top:0}.dateNow{color:#284840;font-weight:bold;font-size:15px}.box small{font-size:13px}.apx{margin:12px auto 30px;max-width:800px;padding:0 15px}.mcard.aux{display:none}
+.menu{justify-content:center}.mcard{flex:0 0 25%}.mcard img{height:72px;object-fit:contain}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.mcard{flex:0 0 30%;padding:5px 0}.menu{padding:18px 5px 60px;gap:4px}.eyebrow{letter-spacing:.22em}.subtitle{letter-spacing:.09em}.subtitle:before,.subtitle:after{display:none}
+.chips{justify-content:flex-start;gap:4px;padding-inline:8px}.chips a,.chips .xbtn{padding-inline:6px;white-space:nowrap;font-size:13px;letter-spacing:0}
+.plate .label{letter-spacing:.01em;font-size:13px}.plate .sun{font-size:12px;letter-spacing:0}.plate .day-no{letter-spacing:.05em}.cover-txt{padding-top:11vh}.m-day{letter-spacing:0}.cover-art{object-position:27% 80%}.tl-t{font-size:13px}.note-card p{font-size:15px}.box input{min-width:140px}.slip,.road{padding:12px 13px}.apx{padding:0}.cover-txt h1{font-size:clamp(42px,13vw,72px)}}
+@media(max-width:370px){.chips a,.chips .xbtn{font-size:12px;padding-inline:3px}.cover-txt .subtitle{font-size:13px}.plate .polaroid{width:23%}.plate-txt h2{font-size:29px}}
+
+.mcard.aux{display:none!important}.grid2 img{min-width:0}.box a,.xtra a{background:#fff}.smallnote{font-size:14px;color:#555}.slip span{display:inline-block}.plate-txt{max-width:90%}.no-export input{background:#fff}.cover .menu{align-items:flex-end}aside.note-card{align-self:start}.road summary{font-size:16px}.xtra summary{cursor:pointer}.slip strong{font-size:16px}#travel-mode button.tm-on{color:white}.day .sun{display:block}.m-day{white-space:nowrap}.box h3,.xtra h3{scroll-margin-top:62px}.slip a{max-width:100%}.day .label{font-weight:600}#travel-mode{scroll-margin-top:64px}.cover h1{line-height:1.23} @media(min-width:760px){.cover-txt{padding-top:8vh}}</style>
+</head>
+<body>
+<div aria-hidden="true" class="progress"></div>
+<div class="folio">
+<header class="cover" id="top">
+<img alt="" class="cover-art" src="assets/scene1.webp"/>
+<div class="cover-txt">
+<span class="eyebrow">贵阳出发 · 桂西北 · 三天两晚</span>
+<h1>南丹三日</h1>
+<p class="en-title">NANDAN   /   GUANGXI</p>
+<p class="quote">三天两晚   /   620.7 公里 · 纯驾驶 7 小时 21 分</p>
+<p class="subtitle">洞天酒海 · 白裤瑶寨 · 矿物温泉</p>
+<p class="dateNow" id="range" style="margin-top:11px">日期可选 · 连住两晚</p><button class="no-export" id="goMode">打开出行模式 →</button></div>
+<nav aria-label="行程目录" class="menu"><a class="mcard" href="#d1"><img alt="" src="assets/scene2.webp"/><span class="m-day">DAY 1</span><span class="m-city">洞里藏酒</span></a><a class="mcard" href="#d2"><img alt="" src="assets/scene3.webp"/><span class="m-day">DAY 2</span><span class="m-city">瑶乡暖汤</span></a><a class="mcard" href="#d3"><img alt="" src="assets/scene4.webp"/><span class="m-day">DAY 3</span><span class="m-city">从容北返</span></a></nav>
+<a aria-label="下滑查看行程" class="cue no-export" href="#d1"><svg fill="none" height="10" viewbox="0 0 22 12" width="18"><path d="M2 2 L11 10 L20 2" stroke="#c46f4f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg></a>
+</header>
+<nav class="chips no-export" id="chipbar"><a class="chip-home" href="#top">☰</a><a data-spy="d1" href="#d1">第1天</a><a data-spy="d2" href="#d2">第2天</a><a data-spy="d3" href="#d3">第3天</a><a data-spy="legs" href="#legs">附录</a><a class="xbtn xbtn-page no-export" data-x-page="" href="#" title="把整卷行程拼成一张长图,可发朋友圈">〔生成长图〕</a></nav>
+<main><section class="box" id="overview"><div class="no-export" id="travel-mode"></div>
+<div class="slip no-export"><label for="go"><b>出发日　</b></label><input id="go" type="date" value=""/><button id="clear">清除</button><button id="calendar">导出日历</button><p class="sub" id="dateMsg">天气、门票和房态出发前复核。</p>
+<a href="#lodging">看住宿</a><a href="#tickets">查门票</a><a href="#food">找吃的</a><a href="#money">看花费</a><a href="#last">带什么</a></div>
+<h3>一间房住两晚，下午去泡汤</h3><p>第一天停好车走去酒洞，第二天只开车去里湖，泡温泉改坐出租车。第三天保留半天机动，遇冻雨不赶路。</p>
+<div class="slip star"><strong>上高速前先判断能不能走</strong><p>先看贵州交警、广西交警和实时导航，路况咨询12328。沿线若有凝冻、封控或能见度太低，在安全处等候，别改走山路。</p></div>
+<details class="road"><summary>全程路线图 · 620.7 公里 · 纯驾驶 7 小时 21 分</summary><p>以贵阳北部公共地标与南丹民行北路为测距点，酒店仅为候选，实际起终点请自行设置。</p><div class="grid2"><div>去程 · 贵阳到南丹<img alt="去程" src="assets/day1.webp"/></div><div>返程 · 南丹到贵阳<img alt="返程" src="assets/day3.webp"/></div></div><p>若路况相同，选兰海方向。另一组经贵北高速的方案单程约295.8公里、258元，往返约快23分钟，多136元，不计入合计。 第二天另见分段图，已计入总里程。</p></details>
+<p class="sub">日出按出发地，日落按停车地估算。行程和地图可在离线版看，导航、订房和查询需联网。乘客或停车后操作。</p></section>
+<section class="day tint1 reveal" id="d1">
+<img alt="" aria-hidden="true" class="day-bg side-r" src="assets/scene5.webp"/>
+<header class="plate">
+<span aria-hidden="true" class="ghost">01</span>
+<figure class="polaroid t1"><img alt="" src="assets/scene5.webp"/></figure>
+<div class="plate-txt">
+<span class="day-no">DAY 1 · 贵阳至南丹</span>
+<h2><span class="theme">洞里藏酒</span></h2>
+<p class="label">291.6公里 · 3小时17分 · 南丹 · 第1晚</p>
+<span class="sun">选日期后显示日出日落</span></div>
+</header><div class="xtra"><h3>今日要去</h3><div class="slip"><strong>民行北路落脚区</strong><p>中午先停车，确认能否提前寄存。</p><p class="sub">南丹县城关镇附城小学一带。出发前换成所订酒店车场入口。</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%9F%8E%E5%85%B3%E9%95%87%E6%B0%91%E8%A1%8C%E5%8C%97%E8%B7%AF%E9%99%84%E5%9F%8E%E5%B0%8F%E5%AD%A6&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%9F%8E%E5%85%B3%E9%95%87%E6%B0%91%E8%A1%8C%E5%8C%97%E8%B7%AF%E9%99%84%E5%9F%8E%E5%B0%8F%E5%AD%A6&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%B0%91%E8%A1%8C%E5%8C%97%E8%B7%AF%E8%90%BD%E8%84%9A%E5%8C%BA">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%B0%91%E8%A1%8C%E5%8C%97%E8%B7%AF%E8%90%BD%E8%84%9A%E5%8C%BA">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%B0%91%E8%A1%8C%E5%8C%97%E8%B7%AF%E8%90%BD%E8%84%9A%E5%8C%BA">Google</a></details></div><div class="slip star"><strong>★ 丹泉洞天酒海景区</strong><p>先问讲解班次，预留两小时。驾驶员不品酒。</p><p class="sub">南丹县民行北路。到游客中心检票，不走生产厂门。</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%B9%E6%B3%89%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%B9%E6%B3%89%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%B9%E6%B3%89%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA">Google</a></details></div><details class="road" open=""><summary>高德驾车图 · 291.6公里 · 3小时17分</summary><p>贵阳绕城 → 厦蓉 → 贵北 → 都香 → 兰海 → 南丹迎宾大道。</p><div class=""><img alt="291.6公里 · 3小时17分 · 高德路线图" src="assets/day1.webp"/></div><p class="sub">选经兰海的方案，深绿主线。通行费约190元。</p></details><h3>按时间走</h3></div>
+<div class="day-body">
+<div class="tl"><div class="tl-row k-anchor"><div class="tl-t">07:00</div><div class="tl-what">查贵阳、黔南和新寨段路况。确认车辆没有未排除的报警，提前加好95号油。 </div></div><div class="tl-row k-anchor"><div class="tl-t">08:00</div><div class="tl-what">从贵阳北部出发。选经都香、兰海的路线，路况比价格优先。 </div></div><div class="tl-row k-anchor"><div class="tl-t">09:40</div><div class="tl-what">沿线就近进已开放服务区，休息25分钟，补水、看路况再走。 </div></div><div class="tl-row k-anchor"><div class="tl-t">12:00</div><div class="tl-what">预留18分钟找车位，先寄存。午餐吃米粉，或附近点小炒。 </div></div><div class="tl-row k-anchor"><div class="tl-t">13:40</div><div class="tl-what">从民行北路住宿点步行去酒海，预留20分钟问讲解、取票、上洗手间。 </div></div><div class="tl-row k-anchor"><div class="tl-t">14:00</div><div class="tl-what">跟讲解参观酒洞与储酒区，不试酒。16:30离开，回酒店办入住。 </div></div><div class="tl-row k-anchor"><div class="tl-t">17:30</div><div class="tl-what">打车或步行吃晚饭。回去后问妥明天两处接驳和温泉回程车。 </div></div></div>
+<div class="margin-rail"><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path>
+<path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path>
+<path d="M16 17h4"></path>
+<path d="M4 13h4"></path></svg> 步行 ≈2–3 km</b><p>参观约2小时。洞内潮湿、有台阶，连续走20分钟就找休息位。进洞前问短出口与厕所。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+<path d="M16 14v6"></path>
+<path d="M8 14v6"></path>
+<path d="M12 16v6"></path></svg> 下雨怎么走</b><p>雨天照常先问洞内开放情况。若路面结冰，推迟出发，酒海可删。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+<path d="M12 6v6l4 2"></path></svg> 当天最晚时间</b><p class="redline">14:30还未到检票口，先问能否完整参观。16:30出洞。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"></path>
+<path d="M15 3v5a1 1 0 0 0 1 1h5"></path></svg> 像导游一样看门道</b><p>进洞后，先看酒坛是怎么排的，再请讲解员指一指洞里通风的位置。天然洞穴为什么适合存酒、酒坛怎么封口，这两件事比只看一排排酒坛更有意思。</p></aside></div>
+</div><div class="xtra"><details class="slip"><summary>晚点了怎么调</summary><p><b>晚30分钟　</b>午饭就近，14:30前到游客中心。</p><p><b>晚60分钟　</b>先寄存，问能否缩短参观，15:00前仍无合适场次就退改。</p><p><b>晚120分钟　</b>只去酒店，取消酒海。路况不允许则在独山等安全地点提前收车。</p><p class="sub">改变路线后，用高德重新核对时间和停车余量。</p></details></div>
+<div class="xrow no-export">
+<button class="xbtn" data-x-for="#d1" data-x-label="DAY01" title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+</div>
+</section>
+<section class="day tint2 reveal" id="d2">
+<img alt="" aria-hidden="true" class="day-bg side-l" src="assets/scene6.webp"/>
+<header class="plate">
+<span aria-hidden="true" class="ghost">02</span>
+<figure class="polaroid t0"><img alt="" src="assets/scene6.webp"/></figure>
+<div class="plate-txt">
+<span class="day-no">DAY 2 · 里湖与车河</span>
+<h2><span class="theme">瑶乡暖汤</span></h2>
+<p class="label">36.1公里 · 45分 · 原房 · 第2晚</p>
+<span class="sun">选日期后显示日出日落</span></div>
+</header><div class="xtra"><h3>今日要去</h3><div class="slip star"><strong>★ 瑶望天下游客中心停车场</strong><p>先停南侧，满位按现场指示到北侧售票处车场。</p><p class="sub">里湖瑶族乡王尚屯，游客中心南侧地上停车场。</p><a href="https://uri.amap.com/navigation?to=107.652400,25.083773,%E7%91%B6%E6%9C%9B%E5%A4%A9%E4%B8%8B%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA&amp;mode=car&amp;callnative=1&amp;src=trip-planner">导航到停车场</a><a data-web-only="" href="https://uri.amap.com/navigation?to=107.652400,25.083773,%E7%91%B6%E6%9C%9B%E5%A4%A9%E4%B8%8B%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA&amp;mode=car&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%91%B6%E6%9C%9B%E5%A4%A9%E4%B8%8B%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%81%9C%E8%BD%A6%E5%9C%BA">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%91%B6%E6%9C%9B%E5%A4%A9%E4%B8%8B%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%81%9C%E8%BD%A6%E5%9C%BA">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%91%B6%E6%9C%9B%E5%A4%A9%E4%B8%8B%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%81%9C%E8%BD%A6%E5%9C%BA">Google</a></details></div><div class="slip star"><strong>★ 歌娅思谷</strong><p>先问能否不下地下峡谷，直接坐车去歌娅思谷并回王尚屯。若只能单向穿洞，保留白裤瑶寨，放弃地下段。</p><p class="sub">南丹县里湖瑶族乡甘河屯，G243沿线。先问地面接驳。</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7">Google</a></details></div><div class="slip star"><strong>★ 南丹矿物温泉度假区</strong><p>公共泡池。酒店出发高德约14.8公里、20分钟，另留叫车时间。</p><p class="sub">车河镇堂汉村拉高屯南丹温泉公园，到公共泡池接待处。</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E7%9F%BF%E7%89%A9%E6%B8%A9%E6%B3%89%E5%BA%A6%E5%81%87%E5%8C%BA&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E7%9F%BF%E7%89%A9%E6%B8%A9%E6%B3%89%E5%BA%A6%E5%81%87%E5%8C%BA&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E7%9F%BF%E7%89%A9%E6%B8%A9%E6%B3%89%E5%BA%A6%E5%81%87%E5%8C%BA">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E7%9F%BF%E7%89%A9%E6%B8%A9%E6%B3%89%E5%BA%A6%E5%81%87%E5%8C%BA">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E7%9F%BF%E7%89%A9%E6%B8%A9%E6%B3%89%E5%BA%A6%E5%81%87%E5%8C%BA">Google</a></details></div><details class="road" open=""><summary>高德驾车图 · 36.1公里 · 45分</summary><p>迎宾大道 → G243 → 瑶望天下游客中心南侧地上停车场，原方向回店。</p><div class="grid2"><img alt="36.1公里 · 45分 · 高德路线图" src="assets/there.webp"/><img alt="36.1公里 · 45分 · 高德路线图" src="assets/back.webp"/></div><p class="sub">两段合计，不含下午叫车。去程18公里，回程18.1公里。</p></details><h3>按时间走</h3></div>
+<div class="day-body">
+<div class="tl"><div class="tl-row k-anchor"><div class="tl-t">08:20</div><div class="tl-what">开车去里湖，约08:43停南侧车场。问清地面游览、返程接驳和当天节目。 </div></div><div class="tl-row k-anchor"><div class="tl-t">09:00</div><div class="tl-what">看白裤瑶寨的服饰、织染和粮仓，现场选一场日间演示。 </div></div><div class="tl-row k-anchor"><div class="tl-t">10:40</div><div class="tl-what">有地面接驳再去歌娅思谷看泥巴房。若不能原路回车场，就留在寨子。 </div></div><div class="tl-row k-anchor"><div class="tl-t">11:50</div><div class="tl-what">午餐点小份腊肉。12:40开始回游客中心，留出接驳、洗手间和找车时间。 </div></div><div class="tl-row k-anchor"><div class="tl-t">13:35</div><div class="tl-what">驶回南丹，约13:57到，14:10停稳。14:30乘预约车去车河镇。 </div></div><div class="tl-row k-anchor"><div class="tl-t">15:00</div><div class="tl-what">进公共泡池，分段休息，16:15换衣。16:45从约定处乘车返回。 </div></div><div class="tl-row k-anchor"><div class="tl-t">17:15</div><div class="tl-what">回酒店，晚餐选红辣椒川菜馆。睡前复查贵阳方向凝冻和道路管制。 </div></div></div>
+<div class="margin-rail"><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path>
+<path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path>
+<path d="M16 17h4"></path>
+<path d="M4 13h4"></path></svg> 步行 ≈2–4 km</b><p>以地面活动为主，单段约15–25分钟，游客中心和餐区休息。避开地下长线及湿滑台阶。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+<path d="M16 14v6"></path>
+<path d="M8 14v6"></path>
+<path d="M12 16v6"></path></svg> 下雨怎么走</b><p>下雨取消长步道。约不到回程车就不去温泉，避免晚上自己开车。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+<path d="M12 6v6l4 2"></path></svg> 当天最晚时间</b><p class="redline">13:35前驶离王尚屯，16:45前坐上返程出租车。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"></path>
+<path d="M15 3v5a1 1 0 0 0 1 1h5"></path></svg> 像导游一样看门道</b><p>在白裤瑶寨，找一找白裤膝头的红色纹样，再看织布机上的经线。若碰上织染演示，可以问一句“这条裤子从棉线到做好要多久？”拍人或进屋前先问一声。</p></aside></div>
+</div><div class="xtra"><details class="slip"><summary>晚点了怎么调</summary><p><b>晚30分钟　</b>少看一场演出，13:35前回车离开。</p><p><b>晚60分钟　</b>若衔接不顺，只逛白裤瑶寨和现场可达的地面区，保留午餐。</p><p><b>晚120分钟　</b>只选一处，取消温泉或改为只泡温泉，查退改，不把活动推到晚上。</p><p class="sub">改变路线后，用高德重新核对时间和停车余量。</p></details></div>
+<div class="xrow no-export">
+<button class="xbtn" data-x-for="#d2" data-x-label="DAY02" title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+</div>
+</section>
+<section class="day tint3 reveal" id="d3">
+<img alt="" aria-hidden="true" class="day-bg side-r" src="assets/scene7.webp"/>
+<header class="plate">
+<span aria-hidden="true" class="ghost">03</span>
+<figure class="polaroid t1"><img alt="" src="assets/scene7.webp"/></figure>
+<div class="plate-txt">
+<span class="day-no">DAY 3 · 南丹回贵阳</span>
+<h2><span class="theme">从容北返</span></h2>
+<p class="label">293公里 · 3小时19分 · 返程</p>
+<span class="sun">选日期后显示日出日落</span></div>
+</header><div class="xtra"><h3>今日要去</h3><div class="slip"><strong>德大米粉(民生路店)</strong><p>选去。没开门就留到服务区吃。</p><p class="sub">南丹县城关镇河东路近城关镇中学，先核对店名和地址。</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29">Google</a></details></div><div class="slip"><strong>贵阳北部</strong><p>先查贵阳和黔南沿线通行状态。</p><p class="sub">实际终点不在公开页展示。</p>请自行设置实际返程终点。</div><details class="road" open=""><summary>高德驾车图 · 293公里 · 3小时19分</summary><p>南丹迎宾大道 → 兰海 → 都香 → 贵北 → 厦蓉 → 贵阳绕城。</p><div class=""><img alt="293公里 · 3小时19分 · 高德路线图" src="assets/day3.webp"/></div><p class="sub">深绿为兰海方向，通行费约190元。</p></details><h3>按时间走</h3></div>
+<div class="day-body">
+<div class="tl"><div class="tl-row k-anchor"><div class="tl-t">07:30</div><div class="tl-what">查贵阳和黔南路况。先确认沿线通行，再退房，不急着赶早。 </div></div><div class="tl-row k-anchor"><div class="tl-t">08:00</div><div class="tl-what">有胃口就吃碗骨头肉粉。检查行李、轮胎、油量和仪表报警。 </div></div><div class="tl-row k-anchor"><div class="tl-t">09:00</div><div class="tl-what">从酒店出发，选兰海高速往贵州方向。若遇交通管制，取消出发。 </div></div><div class="tl-row k-anchor"><div class="tl-t">10:35</div><div class="tl-what">就近进开放服务区，休息25分钟，复核都香、贵北及贵阳绕城。 </div></div><div class="tl-row k-anchor"><div class="tl-t">11:55</div><div class="tl-what">沿线服务区午餐，留55分钟吃饭、上洗手间、补油。12:50再出发。 </div></div><div class="tl-row k-anchor"><div class="tl-t">13:39</div><div class="tl-what">预计抵达贵阳北部参照区域。提前设置实际终点，给进城停车留21分钟。 </div></div><div class="tl-row k-anchor"><div class="tl-t">14:00</div><div class="tl-what">计划收车。车流慢就用白天余量，不再追加景点。 </div></div></div>
+<div class="margin-rail"><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path>
+<path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path>
+<path d="M16 17h4"></path>
+<path d="M4 13h4"></path></svg> 步行 ≈0.5–1 km</b><p>只在服务区走5–10分钟，吃饭和休息照常保留。返程不另加爬山景点。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+<path d="M16 14v6"></path>
+<path d="M8 14v6"></path>
+<path d="M12 16v6"></path></svg> 下雨怎么走</b><p>先看贵阳前夜冻雨是否影响通行。遇封控先留店，延期优先，不追赶。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle>
+<path d="M12 6v6l4 2"></path></svg> 当天最晚时间</b><p class="redline">正常路况尽量11:00前离店，至少留出日落前1小时停车。</p></aside><aside class="note-card"><b><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><path d="M21 9a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 15 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"></path>
+<path d="M15 3v5a1 1 0 0 0 1 1h5"></path></svg> 像导游一样看门道</b><p>回去前可以尝一碗骨头肉粉。先尝原汤，再添一小勺酸辣椒，最后把脆皮放到汤面上，留几块干吃。路上不为吃粉绕行，晚了就在服务区吃。</p></aside></div>
+</div><div class="xtra"><details class="slip"><summary>晚点了怎么调</summary><p><b>晚30分钟　</b>取消吃粉，09:30离店，午饭照常。</p><p><b>晚60分钟　</b>直接返程，10:00离店，保留两次休息。</p><p><b>晚120分钟　</b>11:00仍无法通行先续住。途中接近日落在独山或都匀就近安全停车住宿。</p><p class="sub">改变路线后，用高德重新核对时间和停车余量。</p></details></div>
+<div class="xrow no-export">
+<button class="xbtn" data-x-for="#d3" data-x-label="DAY03" title="把这一天存成图片,可发朋友圈">〔保存这一天〕</button>
+</div>
+</section>
+<div class="endcap reveal">
+<p>从黔中到桂西北，留一点时间给山里的热汤。</p>
+<p class="fine">插画来自内置素材库，仅为氛围配图。路线图为高德实际驾车规划。</p>
+</div>
+<div class="backmatter apx" id="backmatter">
+<div class="xrow narrow no-export">
+<button class="xbtn" data-x-for="#backmatter" data-x-label="附录" title="把附录(航段·住宿·预算·清单)存成图片,可发朋友圈">〔保存附录〕</button>
+</div>
+
+
+
+
+
+<section class="box" id="legs"><h3 id="tickets">门票和预约</h3><p>先问接驳，再买票。首轮放票日期和退改截止未核到，价格仅供预算，不代表当日有票。实名票带本人身份证。</p><div class="slip"><strong><span data-tkt="0">第1天</span> · 丹泉洞天酒海</strong><p>09:00–17:00，17:00停止售票和入园。</p><p>成人预订85元起，随买90元。先查14点场次及最晚讲解。</p><a href="https://touch.piao.qunar.com/touch/detail_3481515336.html">查门票</a><a href="tel:0778-7211318">0778-7211318</a></div><div class="slip"><strong><span data-tkt="1">第2天</span> · 瑶望天下</strong><p>歌娅思谷08:00–18:00，日间节目参考09:00–17:00。</p><p>成人联票128–138元，实名。含白裤瑶寨、歌娅思谷、地下段及一次接驳，别重复买。</p><a href="https://m.ly.com/scenery_1/detail/?sceneryId=916729">查门票</a><a href="tel:0778-7977799">0778-7977799</a></div><div class="slip"><strong><span data-tkt="1">第2天</span> · 南丹矿物温泉</strong><p>平台列10:00–23:00，公共池开放以当天为准。</p><p>成人公共池提前一天118元起，另见128元。独立私汤另约，本次不计。</p><a href="https://m.ly.com/scenery_1/detail/?sceneryId=26689">查门票</a><a href="tel:0778-7363888">0778-7363888</a></div><p class="sub">先问能否不下地下峡谷，直接坐车去歌娅思谷并回王尚屯。若只能单向穿洞，保留白裤瑶寨，放弃地下段。 演出和末班接驳以现场为准。酒海无合适场次就休息，温泉无车或公共池关闭就取消。</p><h3 id="lodging">南丹连住 · 候选酒店</h3><p>携程按1间1成人、连住两晚查看。三家均为B级，未见逐晚含费价、总价和最近装修年份，不能保证有房或每晚不超300元。未预订。</p><p class="sub">以下开业年不等于装修年。换酒店后重算车程。退订以所选价格方案为准。</p><section class="slip"><b class="red">B 待确认 · 优先问</b><p><strong>万东智能酒店(南丹洞天酒海景区店)</strong></p><span class="stayDates">第1天入住 · 第3天离店</span><p>南丹 · 两晚 · 【含费价待核】</p><p>舒适双床房｜1.30米×2，25㎡，限2人，2–6层，无早。</p><p>2025年开业，免费专属停车场。携程显示步行至酒海约250米。入住当天18:00前可免费取消。</p><p class="sub">城关镇民行北路附城小学往北50米 · 携程 131642327</p><a class="primary" data-app-url="ctrip://wireless/h5?type=5&amp;url=https%3A%2F%2Fm.ctrip.com%2Fwebapp%2Fhotel%2Fhoteldetail%2F131642327.html" data-copy-name="万东智能酒店(南丹洞天酒海景区店)" data-ctrip="131642327" href="https://m.ctrip.com/webapp/hotel/hoteldetail/131642327.html">订酒店</a><a data-ctrip="131642327" data-web-only="" href="https://m.ctrip.com/webapp/hotel/hoteldetail/131642327.html">携程网页</a><button class="no-export" data-copy="万东智能酒店(南丹洞天酒海景区店)">复制店名</button><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%87%E4%B8%9C%E6%99%BA%E8%83%BD%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%87%E4%B8%9C%E6%99%BA%E8%83%BD%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%87%E4%B8%9C%E6%99%BA%E8%83%BD%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E5%BA%97%29">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%87%E4%B8%9C%E6%99%BA%E8%83%BD%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E5%BA%97%29">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E4%B8%87%E4%B8%9C%E6%99%BA%E8%83%BD%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E5%BA%97%29">Google</a></details></section><section class="slip"><b class="red">B 待确认 · 备选</b><p><strong>南丹名心大酒店(南丹汽车总站店)</strong></p><span class="stayDates">第1天入住 · 第3天离店</span><p>南丹 · 两晚 · 【含费价待核】</p><p>名心静舍·舒享双床房｜1.40米×2，28㎡，限4人，2–5层，早餐待核。</p><p>2026年开业，免费专属停车场。需要更宽的床先问这家。【取消截止待核】仅下单后短时可退就排除。</p><p class="sub">城关镇丹东路南丹县中医院东侧约160米 · 携程 135265575</p><a class="primary" data-app-url="ctrip://wireless/h5?type=5&amp;url=https%3A%2F%2Fm.ctrip.com%2Fwebapp%2Fhotel%2Fhoteldetail%2F135265575.html" data-copy-name="南丹名心大酒店(南丹汽车总站店)" data-ctrip="135265575" href="https://m.ctrip.com/webapp/hotel/hoteldetail/135265575.html">订酒店</a><a data-ctrip="135265575" data-web-only="" href="https://m.ctrip.com/webapp/hotel/hoteldetail/135265575.html">携程网页</a><button class="no-export" data-copy="南丹名心大酒店(南丹汽车总站店)">复制店名</button><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E5%90%8D%E5%BF%83%E5%A4%A7%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B1%BD%E8%BD%A6%E6%80%BB%E7%AB%99%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E5%90%8D%E5%BF%83%E5%A4%A7%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B1%BD%E8%BD%A6%E6%80%BB%E7%AB%99%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E5%90%8D%E5%BF%83%E5%A4%A7%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B1%BD%E8%BD%A6%E6%80%BB%E7%AB%99%E5%BA%97%29">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E5%90%8D%E5%BF%83%E5%A4%A7%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B1%BD%E8%BD%A6%E6%80%BB%E7%AB%99%E5%BA%97%29">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E5%90%8D%E5%BF%83%E5%A4%A7%E9%85%92%E5%BA%97%28%E5%8D%97%E4%B8%B9%E6%B1%BD%E8%BD%A6%E6%80%BB%E7%AB%99%E5%BA%97%29">Google</a></details></section><section class="slip"><b class="red">B 待确认 · 备选</b><p><strong>悦见美佳·龙泉暖居</strong></p><span class="stayDates">第1天入住 · 第3天离店</span><p>南丹 · 两晚 · 【含费价待核】</p><p>法式奶油双床房｜1.50米×2，30–35㎡，限4人，2–4层，无早。</p><p>2026年开业，免费停车，车场类型待核。优先看近期评价。入住当天18:00前可免费取消。</p><p class="sub">利民街一巷19号 · 携程 136722847</p><a class="primary" data-app-url="ctrip://wireless/h5?type=5&amp;url=https%3A%2F%2Fm.ctrip.com%2Fwebapp%2Fhotel%2Fhoteldetail%2F136722847.html" data-copy-name="悦见美佳·龙泉暖居" data-ctrip="136722847" href="https://m.ctrip.com/webapp/hotel/hoteldetail/136722847.html">订酒店</a><a data-ctrip="136722847" data-web-only="" href="https://m.ctrip.com/webapp/hotel/hoteldetail/136722847.html">携程网页</a><button class="no-export" data-copy="悦见美佳·龙泉暖居">复制店名</button><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%82%A6%E8%A7%81%E7%BE%8E%E4%BD%B3%C2%B7%E9%BE%99%E6%B3%89%E6%9A%96%E5%B1%85&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%82%A6%E8%A7%81%E7%BE%8E%E4%BD%B3%C2%B7%E9%BE%99%E6%B3%89%E6%9A%96%E5%B1%85&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%82%A6%E8%A7%81%E7%BE%8E%E4%BD%B3%C2%B7%E9%BE%99%E6%B3%89%E6%9A%96%E5%B1%85">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%82%A6%E8%A7%81%E7%BE%8E%E4%BD%B3%C2%B7%E9%BE%99%E6%B3%89%E6%9A%96%E5%B1%85">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%82%A6%E8%A7%81%E7%BE%8E%E4%BD%B3%C2%B7%E9%BE%99%E6%B3%89%E6%9A%96%E5%B1%85">Google</a></details></section><div class="slip"><b>问前台</b><p>双床房能连续两晚不换房吗？请报每晚含费价、最近装修年份、免费退订截止，以及能否先停车寄存。请发车位入口、限高、步行距离和满位备选，能否过夜并多次进出？</p><button class="no-export" data-copy="双床房能连续两晚不换房吗？请报每晚含费价、最近装修年份、免费退订截止，以及能否先停车寄存。请发车位入口、限高、步行距离和满位备选，能否过夜并多次进出？">复制问法</button></div><h3 id="food">点菜和找店</h3><div class="slip"><b>首日晚餐 · 阿谋美食连锁企业总店(民行中路店)</b><p>铁板鱼、火麻蒸蛋羹。先问能否小份，咸鲜少糖，鱼按斤先问价。</p><p class="sub">人均约75元。09:00–21:00，平台列免费露天停车。<br/>南丹县城关镇民治街2号</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E9%98%BF%E8%B0%8B%E7%BE%8E%E9%A3%9F%E8%BF%9E%E9%94%81%E4%BC%81%E4%B8%9A%E6%80%BB%E5%BA%97%28%E6%B0%91%E8%A1%8C%E4%B8%AD%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E9%98%BF%E8%B0%8B%E7%BE%8E%E9%A3%9F%E8%BF%9E%E9%94%81%E4%BC%81%E4%B8%9A%E6%80%BB%E5%BA%97%28%E6%B0%91%E8%A1%8C%E4%B8%AD%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E9%98%BF%E8%B0%8B%E7%BE%8E%E9%A3%9F%E8%BF%9E%E9%94%81%E4%BC%81%E4%B8%9A%E6%80%BB%E5%BA%97%28%E6%B0%91%E8%A1%8C%E4%B8%AD%E8%B7%AF%E5%BA%97%29">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E9%98%BF%E8%B0%8B%E7%BE%8E%E9%A3%9F%E8%BF%9E%E9%94%81%E4%BC%81%E4%B8%9A%E6%80%BB%E5%BA%97%28%E6%B0%91%E8%A1%8C%E4%B8%AD%E8%B7%AF%E5%BA%97%29">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E9%98%BF%E8%B0%8B%E7%BE%8E%E9%A3%9F%E8%BF%9E%E9%94%81%E4%BC%81%E4%B8%9A%E6%80%BB%E5%BA%97%28%E6%B0%91%E8%A1%8C%E4%B8%AD%E8%B7%AF%E5%BA%97%29">Google</a></details></div><div class="slip"><b>次日晚餐或首晚备选 · 红辣椒川菜馆(锡都路店)</b><p>泡椒牛肉或剔骨鸭，配青菜。说“咸香，泡椒多些，不加糖”。</p><p class="sub">人均估40–70元。12:00–21:00，停车未核，打车去。<br/>南丹县锡都路丹桂华庭斜对面</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%BA%A2%E8%BE%A3%E6%A4%92%E5%B7%9D%E8%8F%9C%E9%A6%86%28%E9%94%A1%E9%83%BD%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%BA%A2%E8%BE%A3%E6%A4%92%E5%B7%9D%E8%8F%9C%E9%A6%86%28%E9%94%A1%E9%83%BD%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%BA%A2%E8%BE%A3%E6%A4%92%E5%B7%9D%E8%8F%9C%E9%A6%86%28%E9%94%A1%E9%83%BD%E8%B7%AF%E5%BA%97%29">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%BA%A2%E8%BE%A3%E6%A4%92%E5%B7%9D%E8%8F%9C%E9%A6%86%28%E9%94%A1%E9%83%BD%E8%B7%AF%E5%BA%97%29">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E7%BA%A2%E8%BE%A3%E6%A4%92%E5%B7%9D%E8%8F%9C%E9%A6%86%28%E9%94%A1%E9%83%BD%E8%B7%AF%E5%BA%97%29">Google</a></details></div><div class="slip"><b>首日午餐或返程前 · 德大米粉(民生路店)</b><p>骨头肉粉、脆皮粉，卤水先少放，酸辣椒另加。</p><p class="sub">人均估10–25元。时段待核。分店名和街道名不同，先确认门头。<br/>南丹县城关镇河东路近城关镇中学，先核对店名和地址。</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29">Google</a></details></div><div class="slip"><b>次日午餐 · 歌娅思谷</b><p>歌娅思谷餐饮区问小份瑶山腊肉炒青椒或土鸡。单人不点整桌宴。</p><p class="sub">人均估35–65元。餐区参考，具体商户与营业时间待核。<br/>南丹县里湖瑶族乡甘河屯，G243沿线。先问地面接驳。</p><a href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=1&amp;src=trip-planner">搜索地点</a><a data-web-only="" href="https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7&amp;city=%E5%8D%97%E4%B8%B9%E5%8E%BF&amp;callnative=0&amp;src=trip-planner">网页版</a><details class="sub no-export"><summary>其他地图 · 搜索</summary><a href="https://maps.apple.com/?q=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7">苹果</a><a href="https://map.baidu.com/search/%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7">百度</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7">Google</a></details></div><p class="sub">排队、最后接单和停车步行距离待核。超过15分钟就换同方向的店，绕行控制在10分钟内。里湖没开餐就用随车简餐。</p><h3 id="money">费用预算 · 一车一间房</h3><div class="slip"><div class="cash"><span>油费</span><span>435–499 元</span></div><p class="sub">高速573.8公里，市区16.9公里，其他30公里。</p><div class="cash"><span>高速费</span><span>380 元</span></div><p class="sub">高德所选方案去回各190元。</p><div class="cash"><span>停车</span><span>0–40 元</span></div><p class="sub">酒店停车按免费，里湖车场收费待核。</p><div class="cash"><span>住宿</span><span>300–600 元</span></div><p class="sub">一间连住两晚，假设每晚150–300元。</p><div class="cash"><span>门票</span><span>331–356 元</span></div><p class="sub">每人酒海85–90、瑶寨128–138、温泉118–128元。</p><div class="cash"><span>餐饮</span><span>180–300 元</span></div><p class="sub">每人每天60–100元，含在途用餐。</p><div class="cash"><span>接驳</span><span>100–180 元</span></div><p class="sub">叫车往返温泉及晚餐等，假设价，不含额外包车。</p><div class="cash"><span>机动预留</span><span>100–150 元</span></div><p class="sub">加油绕行、临时补给等，不含被迫续住。</p><div class="cash">1位成人　1,826–2,505元</div><div class="cash">2位成人　2,337–3,161元</div></div><p>按95号汽油8.64元/升估算。高速8–9、市区12–13，国道及乡道暂用8–13升/百公里。全程约50.33–57.74升。 油价为贵阳参考值。两人同车同房，仅增加门票和餐费。</p><h3 id="last">出发前核对</h3><p class="slip"><input aria-label="先确认住宿" type="checkbox"/> <b>先确认住宿　</b>问清含费价、两晚同房、免费取消时刻、车位夜停和午间寄存。</p><p class="slip"><input aria-label="再问景区" type="checkbox"/> <b>再问景区　</b>酒海核对讲解和周一开放。问瑶寨地面接驳、末班及演出，温泉问公共池。</p><p class="slip"><input aria-label="装车" type="checkbox"/> <b>装车　</b>身份证、驾驶证、行驶证、雨具、防滑鞋、保暖外套、泳衣、干衣袋、充电线。</p><p class="slip"><input aria-label="出发前" type="checkbox"/> <b>出发前　</b>看路况、仪表、胎压、雨刷和油量。若仪表报警或动力异常，先检修再跑高速。</p><p class="slip"><input aria-label="抵达后" type="checkbox"/> <b>抵达后　</b>拍停车位，约好温泉去回车和上车点。不酒驾，不夜驾。</p><p class="slip"><input aria-label="返程前" type="checkbox"/> <b>返程前　</b>看看贵阳有无凝冻。退房前确认能走，途中约两小时休息一次。</p><div class="slip"><b>导航和来源</b><p>以贵阳北部公共地标与南丹民行北路为测距点，酒店仅为候选，实际起终点请自行设置。 高德按实际道路规划，深绿主线，浅绿备选。时长不含休息，天气可能导致延误。仅核准停车场才直接导航，其他点先搜索核对。</p><p class="sub">冬季参考，改期须核对价格及开放安排。酒店资料见各携程分店。高德 ©2026 GS(2025)5996号。</p><a href="https://you.ctrip.com/sight/nandan3059/1837549.html">酒海开放与电话</a><a href="https://touch.piao.qunar.com/touch/detail_3481515336.html">酒海票价</a><a href="https://m.ly.com/scenery_1/detail/?sceneryId=916729">瑶望天下票种</a><a href="https://sight.qunar.com/520421">联票范围</a><a href="https://you.ctrip.com/sight/nandan3059/1984903.html">歌娅思谷</a><a href="https://you.ctrip.com/sight/nandan3059/135463153.html">温泉开放与电话</a><a href="https://m.ly.com/scenery_1/detail/?sceneryId=26689">温泉成人票</a><a href="https://kuwoyou.cn/MenPiao/Search.html?STTid=%7C3%7C">温泉预订价</a><a href="https://travelnews.qunar.com/ugc/nandan-geyasi-a-day-trip">里湖用餐</a><a href="https://gs.ctrip.com/html5/you/foods/fooddetail/3059/12507641.html">阿谋美食</a><a href="https://gs.ctrip.com/html5/you/foods/fooddetail/3059/19934449.html">红辣椒川菜馆</a><a href="https://you.ctrip.com/food/nandan3059/77736074-dianping.html">德大米粉</a><a href="https://www.weather.com.cn/textFC/guizhou.shtml">贵州天气</a><a href="https://www.weather.com.cn/textFC/guangxi.shtml">广西天气</a><a href="https://www.nmc.cn/publish/traffic.html">公路气象</a><a href="https://www.autohome.com.cn/oil/520100.html">贵阳油价</a></div></section></div>
+<footer>南丹三日 · 旅行路书 4.0　｜　行程可调整，安全第一</footer>
+</main>
+</div>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    var bar = document.querySelector('.progress');
+    addEventListener('scroll', function () {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    }, { passive: true });
+  }
+
+  var links = [].slice.call(document.querySelectorAll('.chips a[data-spy]'));
+  var spy = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) {
+        l.classList.toggle('active', l.getAttribute('data-spy') === e.target.id);
+      });
+      var act = document.querySelector('.chips a.active');
+      var bar = document.getElementById('chipbar');
+      if (act && bar) bar.scrollTo({ left: act.offsetLeft - bar.clientWidth / 2 + act.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  links.forEach(function (l) {
+    var t = document.getElementById(l.getAttribute('data-spy'));
+    if (t) spy.observe(t);
+  });
+
+  document.querySelectorAll('details.hoplinks').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      var box = d.querySelector('.map-embed');
+      if (!box || box.dataset.done) return;
+      box.dataset.done = '1';
+      var f = document.createElement('iframe');
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.src = box.dataset.src;
+      f.addEventListener('load', function () {
+        var ph = box.querySelector('.map-ph'); if (ph) ph.remove();
+      });
+      box.appendChild(f);
+    });
+  });
+
+  if (reduce) {
+    document.querySelectorAll('.reveal').forEach(function (n) { n.classList.add('in'); });
+  } else {
+    var rev = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (n) { rev.observe(n); });
+  }
+})();
+</script>
+<script>
+
+(function () {
+  var BG = "#f6efe3", THEME = "插画版", PAGE_ROOT = ".folio";
+  var XCSS = ".reveal,.js .reveal,.reveal.in{opacity:1!important;transform:none!important;filter:none!important}h2.sec .ic{stroke-dashoffset:0!important}.progress{display:none!important}.cover{min-height:940px!important}" +
+    '.no-export{display:none!important}' +
+    // the capture root's own margin would push the picture down inside the
+    // foreignObject and crop the same amount off the bottom (scrollHeight
+    // does not include it) — the wrap already sits flush, so drop it
+    '.__xbody>*{margin:0!important}' +
+    '*{animation:none!important;transition:none!important}';
+  function styleText() {
+    var t = '';
+    Array.prototype.forEach.call(document.querySelectorAll('style'),
+      function (s) { t += s.textContent + '\n'; });
+    // The CSS is spliced into an XML document, so a bare '<' or '&' anywhere
+    // in it — a comparison in a comment is enough — makes the whole SVG
+    // unparseable and the export dies as "渲染引擎不支持". Escape both.
+    return pxify(t + XCSS + bodyWrapCss())
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  }
+  // Inside a foreignObject, vh/svh resolve against the SVG box — which for a
+  // whole-page capture is the WHOLE PAGE. A 100svh cover then eats the entire
+  // image and everything after it falls off the canvas (the export looked
+  // like "only the cover came out"). Freeze viewport units to the reader's
+  // real viewport instead. Skipped inside url(...) because the base64 of an
+  // embedded image can contain digit+"vh" by pure chance and would corrupt.
+  function pxify(css) {
+    var VH = innerHeight, VW = innerWidth;
+    var RE = /(-?\d*\.?\d+)(dvh|svh|lvh|vh|dvw|svw|lvw|vw|vmin|vmax)(?![\w-])/g;
+    // url() may be upper-case or carry a quoted payload with a literal ")"
+    var URL_RE = /(url\((?:"[^"]*"|'[^']*'|[^)]*)\))/gi;
+    return css.split(URL_RE).map(function (part, i) {
+      if (i % 2) return part;                       // odd slots are url(...)
+      return part.replace(RE, function (m, n, unit, off, str) {
+        // no left boundary in RE (lookbehind would be a SyntaxError on
+        // older Safari) — reject by hand when the match is the tail of an
+        // identifier such as --pad-2vw or .h100vh
+        if (off > 0 && /[\w-]/.test(str.charAt(off - 1))) return m;
+        var base = unit === 'vmin' ? Math.min(VW, VH)
+                 : unit === 'vmax' ? Math.max(VW, VH)
+                 : unit.charAt(unit.length - 1) === 'h' ? VH : VW;
+        return (parseFloat(n) * base / 100).toFixed(2) + 'px';
+      });
+    }).join('');
+  }
+  // The body's own rules never match inside the capture (there is no body
+  // element in it), so the wrap has to restate what descendants inherit.
+  // font-size is exact as computed px. line-height is NOT: computed style
+  // hands back the used px value even when the author wrote a unitless
+  // ratio, and a baked "25.2px" then applies to every smaller-font line in
+  // the clone, growing it past the measured height and cropping the bottom.
+  // So take the authored value from the CSSOM when there is one.
+  function authoredLineHeight() {
+    var v = '';
+    function walk(rules) {
+      Array.prototype.forEach.call(rules, function (r) {
+        if (r.cssRules) {                          // @media / @supports …
+          if (r.media && !matchMedia(r.media.mediaText).matches) return;
+          walk(r.cssRules); return;
+        }
+        if (!r.style || !r.selectorText || !r.style.lineHeight) return;
+        try { if (document.body.matches(r.selectorText)) v = r.style.lineHeight; }
+        catch (e) {}
+      });
+    }
+    try {
+      Array.prototype.forEach.call(document.styleSheets, function (sh) {
+        try { walk(sh.cssRules); } catch (e) {}
+      });
+    } catch (e) {}
+    return v;
+  }
+  function bodyWrapCss() {
+    var c = getComputedStyle(document.body);
+    return '.__xbody{font-family:' + c.fontFamily +
+      ';font-size:' + c.fontSize +
+      ';color:' + c.color +
+      ';line-height:' + (authoredLineHeight() || c.lineHeight) +
+      ';background:' + BG + ';margin:0}';
+  }
+  // Symbols referenced by <use href="#id"> live in the page-top sprite,
+  // which is not part of the clone; copy the ones actually used into the
+  // capture so icons and particles render instead of exporting blank.
+  function spriteFor(clone) {
+    var ids = {}, XL = 'http://www.w3.org/1999/xlink';
+    Array.prototype.forEach.call(clone.querySelectorAll('use'), function (u) {
+      var h = u.getAttribute('href') || u.getAttributeNS(XL, 'href');
+      if (h && h.charAt(0) === '#') ids[h.slice(1)] = 1;
+    });
+    var keys = Object.keys(ids);
+    if (!keys.length) return null;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+    var n = 0;
+    keys.forEach(function (k) {
+      var s = document.getElementById(k);
+      if (s) { svg.appendChild(s.cloneNode(true)); n++; }
+    });
+    return n ? svg : null;
+  }
+  function snap(el, label, whole) {
+    var r = el.getBoundingClientRect();
+    var w = Math.ceil(r.width), h = Math.ceil(el.scrollHeight || r.height);
+    // a hidden or collapsed target would give a 0px canvas → null blob →
+    // a misleading "too big" toast; say what actually happened
+    if (!w || !h) { toast('这一块现在不可见,先滚到它再试'); return; }
+    var clone = el.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('.no-export'),
+      function (n) { n.remove(); });
+    [...clone.querySelectorAll("img")].forEach(function(img){
+  const orig=[...el.querySelectorAll('img')].find(i=>i.src===img.src);
+  if(!orig || !orig.naturalWidth)return;
+  const cv=document.createElement('canvas');cv.width=orig.naturalWidth;cv.height=orig.naturalHeight;
+  cv.getContext('2d').drawImage(orig,0,0);img.src=cv.toDataURL('image/webp',.91);
+ });var holder = document.createElement('div');
+    holder.className = '__xbody';
+    holder.style.width = w + 'px';
+    var sprite = spriteFor(clone);
+    if (sprite) holder.appendChild(sprite);
+    holder.appendChild(clone);
+    var css = styleText();
+    // size from the clone, not the live element: mount it off-screen with the
+    // capture CSS for one layout pass, read its height, unmount. Same fonts,
+    // same frozen viewport, minus the .no-export rows the live number counts.
+    (function () {
+      var mst = document.createElement('style'); mst.textContent = XCSS;
+      holder.style.cssText = 'position:absolute;left:-100000px;top:0;width:' + w + 'px;visibility:hidden';
+      document.head.appendChild(mst); document.body.appendChild(holder);
+      var mh = Math.ceil(Math.max(holder.scrollHeight, holder.getBoundingClientRect().height));
+      holder.remove(); mst.remove();
+      holder.style.cssText = ''; holder.style.width = w + 'px';
+      if (mh) h = mh;
+    })();
+    var xml = new XMLSerializer().serializeToString(holder);
+    function svgAt(hh) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w +
+        '" height="' + hh + '"><foreignObject width="100%" height="100%">' +
+        '<div xmlns="http://www.w3.org/1999/xhtml"><style>' + css +
+        '</style>' + xml + '</div></foreignObject></svg>';
+    }
+    // The SVG image can lay this same markup out TALLER than the live page
+    // (font fallback / line wrapping differ inside an SVG image: measured
+    // +5-7% overall on CJK-prose whole pages, up to +40% inside dense note
+    // sections), and a foreignObject clips silently at the height attribute
+    // — that is how zine/splash whole-page exports lost their decisions /
+    // colophon / end-card tail while every bottom-anchored probe kept
+    // showing plausible prose (2026-09-01). The live h is a floor, not the
+    // truth. So: rasterise once with 35% headroom, find the lowest inked
+    // row on a 64px-wide thumbnail (vs the BG fill; the tolerance eats
+    // antialiasing), then raster the real canvas at that height. Ink clear
+    // of the h floor takes the pre-fix code path — same-run output is
+    // byte-identical to the unfixed engine (rasterisation itself jitters
+    // across runs); ink at or past the floor grows the canvas instead of
+    // vanishing. measure_clone cannot see this: it measures HTML layout,
+    // and the growth only exists inside the SVG.
+    var pad = Math.max(1200, Math.ceil(h * 0.35));
+    function inkBottom(im, hh) {
+      var pw = 64, ph = Math.max(1, Math.round(hh * pw / w));
+      var bc = document.createElement('canvas'); bc.width = bc.height = 1;
+      var bx = bc.getContext('2d'); bx.fillStyle = BG; bx.fillRect(0, 0, 1, 1);
+      var bp = bx.getImageData(0, 0, 1, 1).data;
+      var pc = document.createElement('canvas'); pc.width = pw; pc.height = ph;
+      var px = pc.getContext('2d');
+      px.fillStyle = BG; px.fillRect(0, 0, pw, ph);
+      px.drawImage(im, 0, 0, pw, ph);
+      var d = px.getImageData(0, 0, pw, ph).data;
+      // summed-RGB threshold below eats antialiasing, but ink covering
+      // ≲4% of a ~19px probe cell can read as background — a theme whose
+      // tail ends in a lone tiny or near-invisible mark stays clipped;
+      // keep real tails inked (see the tail bar in references/themes.md)
+      for (var y = ph - 1; y >= 0; y--)
+        for (var x = 0; x < pw; x++) {
+          var i = (y * pw + x) * 4;
+          if (Math.abs(d[i] - bp[0]) + Math.abs(d[i + 1] - bp[1]) +
+              Math.abs(d[i + 2] - bp[2]) > 24)
+            return Math.ceil((y + 1) * (hh / ph));
+        }
+      return 0;
+    }
+    var img = new Image();
+    img.onload = function () {
+      var bottom = 0;
+      // a probe failure must never kill the export — fall back to live h
+      try { bottom = inkBottom(img, h + pad); } catch (e) {}
+      // Grow ONLY when ink actually reaches the h floor (the probe's
+      // ~w/64-px row quantisation only ever rounds the detected bottom
+      // DOWN the page, so growth can also trigger for ink ending within
+      // ~a probe row + 8px of h — extra paper, never a clip): a page
+      // whose ink stops clear of that band fits as-is and takes the
+      // pre-fix code path. When it does grow, +140px keeps a little
+      // paper under the text.
+      var fh = bottom > h - 8 ? Math.min(h + pad, bottom + 140) : h;
+      // Scale: 2x keeps a module crisp; a whole-page capture is thousands
+      // of px tall, so the caps below decide instead. 30000 stays inside
+      // Chrome's 32767-per-side ceiling and keeps a long page readable (a
+      // tighter cap shrinks the width until the body text turns to mush).
+      // Area budget: a module can afford a crisp 2x, but a whole-page
+      // canvas of tens of millions of px makes toBlob hand back null on
+      // real machines (46M px died here). Staying near 32M lands the first
+      // attempt and keeps the long image ~1300px wide — wide enough to
+      // read the body text.
+      var budget = whole ? 3.2e7 : 2.6e8;
+      var scale = Math.min(2, 2600 / w, 30000 / fh,
+        Math.sqrt(budget / (w * fh)));
+      if (scale < 0.2) { toast('这一块太大,换小一点的区块试试'); return; }
+      // Format: a day module stays lossless PNG (2400×~2500 ≈ 6M px, a few
+      // MB). Anything past 12M px — the whole page, or a long appendix
+      // block (Zine's is 2400×11568 = 25 MB as PNG, unshareable) — goes
+      // JPEG 0.92, same readable width at a tenth of the size. Day blocks
+      // top out around 2400×4100 ≈ 10M px, so the threshold never touches
+      // them.
+      var jpeg = whole || (w * scale * fh * scale > 1.2e7);
+      var img2 = new Image();
+      function draw(sc, retried) {
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * sc); c.height = Math.round(fh * sc);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = BG; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img2, 0, 0, c.width, c.height);
+        try {
+          c.toBlob(function (b) {
+            // an over-budget canvas yields a null blob rather than throwing
+            // — halve once and try again before giving up on the user
+            if (!b) {
+              if (!retried) { draw(sc / 2, true); return; }
+              toast('生成失败:内容太大,试试单块保存'); return;
+            }
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = '贵阳出发 · 桂西北-' + THEME + '-' + label +
+              (jpeg ? '.jpg' : '.png');
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            toast('已保存 · ' + label);
+          }, jpeg ? 'image/jpeg' : 'image/png', jpeg ? 0.92 : undefined);
+        } catch (e) {
+          if (!retried) { draw(sc / 2, true); return; }
+          toast('生成失败:' + e.message);
+        }
+      }
+      img2.onload = function () { draw(scale, false); };
+      img2.onerror = function () { toast('生成失败:浏览器不支持,换 Chrome 试试'); };
+      img2.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(fh));
+    };
+    img.onerror = function () { toast('生成失败:浏览器不支持,换 Chrome 试试'); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(h + pad));
+  }
+  var tEl = null, tTimer = null;
+  function toast(msg) {
+    if (!tEl) {
+      tEl = document.createElement('div');
+      tEl.className = 'no-export';
+      tEl.style.cssText = 'position:fixed;left:50%;bottom:34px;translate:-50% 0;' +
+        'background:rgba(20,16,12,.88);color:#f5efe2;padding:9px 18px;' +
+        'border-radius:99px;font-size:13px;z-index:999;letter-spacing:.08em;' +
+        'pointer-events:none;opacity:0;transition:opacity .25s';
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg; tEl.style.opacity = 1;
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { tEl.style.opacity = 0; }, 2600);
+  }
+  addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.xbtn');
+    if (!b) return;
+    ev.preventDefault();
+    if (b.hasAttribute('data-x-page')) {
+      // module-only themes ship PAGE_ROOT="" — querySelector('') throws
+      if (!PAGE_ROOT) { toast('这一版只支持单块保存'); return; }
+      var root = document.querySelector(PAGE_ROOT);
+      if (root) { toast('长图生成中,几秒钟…'); setTimeout(function () { snap(root, '整页', true); }, 60); }
+      return;
+    }
+    var sel = b.getAttribute('data-x-for');
+    var el = sel ? document.querySelector(sel) : null;
+    if (el) snap(el, b.getAttribute('data-x-label') ||
+                 el.getAttribute('data-export') || '模块');
+  }, false);
+})();
+
+</script>
+<script id="roadbook-data" type="application/json">{"id": "guiyang-nandan-3d", "version": "4.0", "start": "", "days": [{"route": "贵阳至南丹", "title": "洞里藏酒", "date": "", "km": 291.6, "minutes": 197, "depart": "08:00", "sunset": "", "rise": "", "weather": "雨天照常先问洞内开放情况。若路面结冰，推迟出发，酒海可删。", "walk": "约2–3公里", "delays": {"30": "午饭就近，14:30前到游客中心。", "60": "先寄存，问能否缩短参观，15:00前仍无合适场次就退改。", "120": "只去酒店，取消酒海。路况不允许则在独山等安全地点提前收车。"}, "red": "14:30还未到检票口，先问能否完整参观。16:30出洞。", "stops": [{"id": "h0-0", "time": "12:00", "name": "民行北路住宿点", "tip": "请在导航中自行设定实际目的地。", "url": ""}, {"id": "cave-1", "time": "14:00", "name": "丹泉洞天酒海景区", "tip": "重点。走游客入口，16:30出洞，驾驶员不试酒。", "url": "https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%B4%9E%E5%A4%A9%E9%85%92%E6%B5%B7%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&city=%E5%8D%97%E4%B8%B9%E5%8E%BF&callnative=1&src=trip-planner"}, {"id": "h0-2", "time": "16:45", "name": "回酒店", "tip": "请在导航中自行设定实际目的地。", "url": ""}], "park": "12:00", "buffer": 60}, {"route": "里湖与车河", "title": "瑶乡暖汤", "date": "", "km": 36.1, "minutes": 45, "depart": "08:20", "sunset": "", "rise": "", "weather": "下雨取消长步道。约不到回程车就不去温泉，避免晚上自己开车。", "walk": "约2–4公里", "delays": {"30": "少看一场演出，13:35前回车离开。", "60": "若衔接不顺，只逛白裤瑶寨和现场可达的地面区，保留午餐。", "120": "只选一处，取消温泉或改为只泡温泉，查退改，不把活动推到晚上。"}, "red": "13:35前驶离王尚屯，16:45前坐上返程出租车。", "stops": [{"id": "park-0", "time": "08:43", "name": "瑶望天下游客中心停车场", "tip": "重点。游客中心南侧地上停车场，先问接驳能否绕开地下段。", "url": "https://uri.amap.com/navigation?to=107.652400,25.083773,%E7%91%B6%E6%9C%9B%E5%A4%A9%E4%B8%8B%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA&mode=car&callnative=1&src=trip-planner"}, {"id": "yao-1", "time": "10:40", "name": "歌娅思谷", "tip": "推荐。坐景区车到甘河屯，问好回车场的班次。", "url": "https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E6%AD%8C%E5%A8%85%E6%80%9D%E8%B0%B7&city=%E5%8D%97%E4%B8%B9%E5%8E%BF&callnative=1&src=trip-planner"}, {"id": "h0-2", "time": "14:10", "name": "回店停车", "tip": "请在导航中自行设定实际目的地。", "url": ""}, {"id": "spa-3", "time": "15:00", "name": "南丹矿物温泉度假区", "tip": "重点。约出租车去公共池，确认16:45接回。", "url": "https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%8D%97%E4%B8%B9%E7%9F%BF%E7%89%A9%E6%B8%A9%E6%B3%89%E5%BA%A6%E5%81%87%E5%8C%BA&city=%E5%8D%97%E4%B8%B9%E5%8E%BF&callnative=1&src=trip-planner"}, {"id": "h0-4", "time": "17:15", "name": "回酒店", "tip": "请在导航中自行设定实际目的地。", "url": ""}], "park": "14:10", "buffer": 60}, {"route": "南丹回贵阳", "title": "从容北返", "date": "", "km": 293, "minutes": 199, "depart": "09:00", "sunset": "", "rise": "", "weather": "先看贵阳前夜冻雨是否影响通行。遇封控先留店，延期优先，不追赶。", "walk": "约0.5–1公里", "delays": {"30": "取消吃粉，09:30离店，午饭照常。", "60": "直接返程，10:00离店，保留两次休息。", "120": "11:00仍无法通行先续住。途中接近日落在独山或都匀就近安全停车住宿。"}, "red": "正常路况尽量11:00前离店，至少留出日落前1小时停车。", "stops": [{"id": "noodle-0", "time": "08:00", "name": "德大米粉(民生路店)", "tip": "可跳过。只在顺路、营业且不耽误退房时吃。", "url": "https://uri.amap.com/search?keyword=%E5%8D%97%E4%B8%B9%E5%8E%BF%E5%BE%B7%E5%A4%A7%E7%B1%B3%E7%B2%89%28%E6%B0%91%E7%94%9F%E8%B7%AF%E5%BA%97%29&city=%E5%8D%97%E4%B8%B9%E5%8E%BF&callnative=1&src=trip-planner"}, {"id": "end-1", "time": "14:00", "name": "贵阳北部", "tip": "请在导航中自行设定实际目的地。", "url": ""}], "park": "14:00", "buffer": 60}]}</script><script type="text/javascript">// 旅行路书 4.0 · 无联网依赖，无定位，按行程和日期保存进度。
+(() => {
+  const root = document.getElementById('travel-mode');
+  if (!root) return;
+  const memory = new Map();
+  const css = document.createElement('style');
+  css.textContent = `
+    #travel-mode{--co:#204c48;--rust:#a24227;--ln:#ded7c7;color:#233b38;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:16px auto;max-width:620px;text-align:left}
+    #travel-mode *{box-sizing:border-box;letter-spacing:normal}
+    #travel-mode :is(button,a){font:inherit;font-size:15px;font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:8px 14px;background:#fffef9;color:var(--co);border:1px solid #becac2;border-radius:12px;cursor:pointer;text-decoration:none;text-align:center;white-space:normal}
+    #travel-mode :is(button,a):focus-visible{outline:3px solid #d38d36;outline-offset:2px}
+    #travel-mode .tm-on{background:var(--co);color:white;border-color:var(--co)}
+    #travel-mode .tm-warn{color:var(--rust);font-weight:650}
+    #travel-mode .tm-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    #travel-mode .tm-row>*{flex:auto}
+    #travel-mode .tm-panel{padding:clamp(14px,4vw,24px);background:#fffdf7;border:1px solid var(--ln);border-radius:20px;box-shadow:0 8px 32px #4835200a}
+    #travel-mode .tm-hero{font:700 clamp(26px,5vw,33px)/1.4 "Songti SC","Noto Serif CJK SC",serif;margin:12px 0 6px}
+    #travel-mode .tm-sub{font-size:14px;color:#5b665e}
+    #travel-mode .tm-data{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0;gap:8px;border-block:1px solid var(--ln);margin:16px 0}
+    #travel-mode .tm-value{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+    #travel-mode .tm-place{padding:14px 0;border-bottom:1px dashed var(--ln)}
+    #travel-mode .tm-name{font-weight:700;font-size:18px;margin:0 0 4px;overflow-wrap:anywhere}
+    #travel-mode .tm-place .tm-row{margin-top:10px}
+    #travel-mode .tm-alert{padding:14px 16px;background:#f9efe3;border-left:3px solid #af5332;border-radius:0 12px 12px 0;margin:16px 0}
+    #travel-mode .tm-alert .tm-row{margin:10px 0}
+    #travel-mode .tm-alert button{font-size:14px;padding:6px}
+    #travel-mode .tm-alert .tm-on{background:#944126;border-color:#944126}
+    #travel-mode .tm-foot{margin-top:14px;text-align:center;font-size:13px;color:#576961}
+    #travel-mode [hidden]{display:none}
+    @media print{#travel-mode{display:none}}
+  `;
+  document.head.append(css);
+  function add(parent, tag, text, cls) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (cls) node.className = cls;
+    parent.append(node);
+    return node;
+  }
+  const box = (p, cls) => add(p, 'div', '', cls);
+  function btn(parent, label, action, active) {
+    const b = add(parent, 'button', label, active ? 'tm-on' : '');
+    b.type = 'button';
+    b.onclick = action;
+    return b;
+  }
+  const time = val => {
+    const [h,m] = String(val).split(':').map(Number);
+    return h*60+m;
+  };
+  const validLink = s => {
+    try {
+      const u = new URL(s);
+      return u.origin === 'https://uri.amap.com' &&
+        (u.pathname === '/search' || u.pathname === '/navigation');
+    } catch (_) { return false; }
+  };
+  function render(plan) {
+    if (!Array.isArray(plan.days) || !plan.days.length) return;
+    const key = JSON.stringify(['roadbook4',plan.id,plan.version,plan.start]);
+    let state = memory.get(key) || {};
+    let persistent = true;
+    try {
+      const data = JSON.parse(localStorage.getItem(key));
+      if (data && typeof data === 'object' && !Array.isArray(data) && !memory.has(key)) state=data;
+    } catch (_) { persistent = false; }
+    const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+    let day = Math.max(0, plan.days.findIndex(d => d.date === today));
+    let delay = 0;
+    let open = plan.demo === true;
+    let note = '';
+    function save() {
+      memory.set(key, state);
+      try { localStorage.setItem(key,JSON.stringify(state)); } catch (_) { persistent=false; }
+    }
+    function draw() {
+      root.replaceChildren();
+      if (!open) {
+        btn(root,'打开出行模式',()=>{open=true; draw();},true);
+        return;
+      }
+      const p = box(root,'tm-panel');
+      const row = box(p,'tm-row');
+      plan.days.forEach((d,i)=>{
+        const b=btn(row,'第 '+(i+1)+' 天',()=>{day=i; delay=0; note=''; draw();},i===day);
+        b.setAttribute('aria-pressed',String(i===day));
+      });
+      if (!plan.demo) btn(row,'返回画册',()=>{open=false;draw();});
+      const d = plan.days[day];
+      const status = s => state[day+'/'+s.id];
+      const next = d.stops.find(s=>!status(s));
+      const last = d.stops[d.stops.length-1];
+      const count = d.stops.filter(s=>status(s)==='已游览').length;
+      const skipped = d.stops.filter(s=>status(s)==='已跳过').length;
+      add(p,'div',d.title,'tm-hero');
+      add(p,'div',(d.date || '日期待定')+'  ·  已游览 '+count+'  ·  已跳过 '+skipped,'tm-sub');
+      const data = box(p,'tm-data');
+      const metrics=d.km ? [['驾车',d.km+' km'],['计划停车',d.park],['当地日落',d.sunset]]
+        : [['交通','不挪车'],['步行',d.walk],['当地日落',d.sunset]];
+      metrics.forEach(([label,value])=>{
+        const item=box(data);
+        add(item,'div',label,'tm-sub');
+        add(item,'div',value || '待核','tm-value');
+      });
+      const margin = time(d.sunset)-time(d.park)-delay;
+      if (d.km) {
+        add(p,'div','纯驾驶 '+Math.floor(d.minutes/60)+' 小时 '+(d.minutes%60)+' 分  ·  步行 '+(d.walk||'待核'),'tm-sub');
+        add(p,'div',!Number.isFinite(margin) ? '收车时间待核' :
+          (margin <= 0 ? '预计无法在日落前停车，请调整行程' :
+            '按原路线，停车距日落余 '+margin+' 分钟'+(margin<(d.buffer??30)?'，低于预留':'')),
+          margin<(d.buffer??30)?'tm-warn':'tm-sub');
+      }
+      const a = box(p,'tm-alert');
+      add(a,'strong','晚点怎么办');
+      const options = box(a,'tm-row');
+      [0,30,60,120].forEach(n=>{
+        const b=btn(options,n?n+' 分':'准时',()=>{delay=n;note='';draw();},delay===n);
+        b.setAttribute('aria-pressed',String(delay===n));
+      });
+      add(a,'div',delay ? d.delays[delay] : (d.weather || '出发前查看实时路况。'));
+      if (delay) add(a,'div','仅示预案，改线后请用实时导航重算。','tm-sub');
+      function nav(parent, stop, label, primary) {
+        if (!stop) return;
+        if (plan.demo) {
+          btn(parent,label,()=>{note='模拟目的地 · '+stop.name+'（演示不打开地图）';draw();},primary);
+        } else if (validLink(stop.url)) {
+          const link=add(parent,'a',stop.url.includes('/search?')?(label==='返回酒店'?'返回酒店 · 搜索':'搜索地点 · '+stop.name):label,primary?'tm-on':'');
+          link.href=stop.url;
+        } else {
+          add(parent,'span',stop.name+' · 无公开导航','tm-sub');
+        }
+      }
+      const links=box(p,'tm-row');
+      if (next) nav(links,next,'下一站 · '+next.name,true);
+      else add(links,'strong','今天的行程已处理完');
+      if (last && (next!==last || !next)) nav(links,last,day===plan.days.length-1?'返程终点':'返回酒店',false);
+      const result=add(p,'div',note,'tm-warn');
+      result.setAttribute('role','status');
+      d.stops.forEach(s=>{
+        const item=box(p,'tm-place');
+        add(item,'div',s.time+'　'+s.name+(status(s)?' · '+status(s):''),'tm-name');
+        add(item,'div',s.tip,'tm-sub');
+        const actions=box(item,'tm-row');
+        function mark(v) {
+          const k=day+'/'+s.id;
+          if (v) state[k]=v;
+          else delete state[k];
+          note='';save();draw();
+        }
+        if (status(s)) btn(actions,'撤销',()=>mark(''));
+        else {
+          btn(actions,'已游览',()=>mark('已游览'));
+          btn(actions,'跳过',()=>mark('已跳过'));
+        }
+        if (next!==s && s!==last) nav(actions,s,'导航',false);
+      });
+      add(p,'div',(persistent?'进度仅保存在本机浏览器':'无法持久保存，进度仅本次有效')+' · 请停车后操作','tm-foot');
+    }
+    draw();
+  }
+  window.renderTravelMode=render;
+  const data=document.getElementById('roadbook-data');
+  if (data) render(JSON.parse(data.textContent));
+})();
+</script><script type="text/javascript">(()=>{
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],data=JSON.parse(q('#roadbook-data').textContent),key='nd-4-start-'+data.id,
+ dayMs=86400000,pad=n=>String(n).padStart(2,'0'),fmt=m=>pad(Math.floor(m/60))+':'+pad(m%60),start=q('#go'),initial=data.start;
+function sun(d,xy,set){
+ const n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/dayMs),rad=Math.PI/180,deg=1/rad;
+ const [lat,lon]=xy,t=n+((set?18:6)-lon/15)/24,M=.9856*t-3.289,L=(M+1.916*Math.sin(rad*M)+.02*Math.sin(2*rad*M)+282.634)%360;
+ let ra=(Math.atan(.91764*Math.tan(rad*L))*deg+360)%360;
+ ra=(ra+Math.floor(L/90)*90-Math.floor(ra/90)*90)/15;
+ const dec=Math.asin(.39782*Math.sin(rad*L));let H=Math.acos((Math.cos(rad*90.833)-Math.sin(dec)*Math.sin(rad*lat))/(Math.cos(dec)*Math.cos(rad*lat)))*deg;
+ return Math.round((((set?H:360-H)/15+ra-.06571*t-6.622-lon/15+32)%24)*60)
+}
+const gy=[26.67,106.63],xy=[25,107.56];
+function update(){
+ const v=start.value,orig=!!v&&v===initial,plan=JSON.parse(JSON.stringify(data));plan.start=v;
+ const date=i=>new Date(Date.parse(v+'T00:00:00Z')+i*dayMs),iso=i=>v?date(i).toISOString().slice(0,10):'',local=i=>v?iso(i).slice(5).replace('-','月')+'日 周'+'日一二三四五六'[date(i).getUTCDay()]:'第'+(i+1)+'天';
+ all('.fixeddate').forEach(e=>e.hidden=!orig);
+ q('#dateMsg').textContent=orig?'按原日期查看。天气、门票和库存需在出发前再查。':(v?'改期后待核。重查周一开闭、节假日、票价、接驳、退改与路况。':'未选日期。天气、日落、门票与房态待核。')+' 改期只更新页面，不修改订单。';
+ q('#range').textContent=v?iso(0)+' 至 '+iso(2):'日期可选 · 连住两晚';
+ all('.stayDates').forEach(e=>e.textContent=v?iso(0)+' 入住 · '+iso(2)+' 离店':'第1天住 · 第3天退');
+ all('[data-ctrip]').forEach(a=>{let u='https://m.ctrip.com/webapp/hotel/hoteldetail/'+a.dataset.ctrip+'.html'+(v?'?atime='+v+'&days=2':'');a.href=u;if(!a.hasAttribute('data-web-only'))a.dataset.appUrl='ctrip://wireless/h5?type=5&url='+encodeURIComponent(u)});
+ plan.days.forEach((d,i)=>{
+   const base='#d'+(i+1)+' ',s=v?sun(date(i),i===2?gy:xy,true):0,ss=orig?d.sunset:(v?fmt(s):''),rise=orig?d.rise:(v?fmt(sun(date(i),i?xy:gy,false)):'');
+   d.date=iso(i);d.sunset=ss;
+   q(base+'.day-no').textContent='DAY '+(i+1)+' · '+(v?local(i)+' · ':'')+d.route;
+   all('.m-day')[i].textContent='DAY '+(i+1)+(v?' · '+iso(i).slice(5).replace('-','.'):'');
+   q(base+'.sun').textContent=v?'日出 '+rise+'  ·  日落 '+ss+(false?'':'  ·  最迟收车 '+fmt((+ss.slice(0,2))*60+Number(ss.slice(3))-60)):'选日期后显示日出日落';
+   all('[data-tkt="'+i+'"]').forEach(e=>e.textContent=local(i));
+   let red=d.red.split('预计')[0]+(d.km?' 预计晚于日落前1小时就提前收车。':'');
+   q(base+'.redline').textContent=red;
+   d.weather+=' '+red;
+ });
+ window.renderTravelMode(plan);
+ try{localStorage.setItem(key,v)}catch(_){q('#dateMsg').textContent+=' 日期仅本次有效。'}
+}
+start.value=initial;try{let a=localStorage.getItem(key);if(a!==null)start.value=a}catch(_){}
+start.onchange=update;q('#clear').onclick=()=>{start.value='';update()};
+if(q('#reset'))q('#reset').onclick=()=>{start.value=initial;update()};
+q('#goMode').onclick=()=>{let a=q('#travel-mode');if(!q('#travel-mode .tm-panel'))a.querySelector('button').click();a.scrollIntoView({block:'start'})};
+all('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='已复制'}catch(_){window.prompt('复制名称',b.dataset.copy)}});
+update();
+})();
+</script><script type="text/javascript">(()=>{
+ const b=document.querySelector('#calendar');
+ b.onclick=()=>{
+ let v=document.querySelector('#go').value;if(!v){document.querySelector('#go').focus();b.textContent='请先选择日期';return}
+ let a=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nandan//Drive//CN','CALSCALE:GREGORIAN'];
+ JSON.parse(document.querySelector('#roadbook-data').textContent).days.forEach((d,i)=>{
+ const iso=new Date(Date.parse(v+'T00:00:00Z')+86400000*i).toISOString().slice(0,10).replaceAll('-','');
+ const stamp=t=>iso+'T'+t.replace(':','')+'00';
+ a.push('BEGIN:VEVENT','UID:nd-'+iso+'-'+i+'@travel-roadbooks','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Asia/Shanghai:'+stamp(d.depart),'DTEND;TZID=Asia/Shanghai:'+stamp(['18:30','18:30','14:00'][i]),'SUMMARY:南丹 · '+d.title,'DESCRIPTION:'+d.route+' / '+d.km+' km','END:VEVENT')
+ });a.push('END:VCALENDAR');let u=URL.createObjectURL(new Blob([a.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'})),e=document.createElement('a');e.href=u;e.download='南丹三日.ics';e.click();setTimeout(()=>URL.revokeObjectURL(u),30000);b.textContent='导出日历'
+ }
+})();
+</script><script id="app-deeplink-bridge" type="text/javascript">// 内嵌到 script#app-deeplink-bridge。保留网页链接，用户点击后再唤起。
+(() => {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios && !/Android/i.test(ua)) return;
+  const enc = encodeURIComponent;
+  let cleanup;
+
+  function launch(app, web) {
+    if (cleanup) cleanup();
+    let timer;
+    function leave() {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', changed);
+      window.removeEventListener('pagehide', leave);
+    }
+    function changed() { if (document.hidden) leave(); }
+    cleanup = leave;
+    document.addEventListener('visibilitychange', changed);
+    window.addEventListener('pagehide', leave);
+    timer = setTimeout(() => {
+      leave();
+      if (!document.hidden) location.assign(web);
+    }, 2800);
+    try { location.assign(app); } catch (_) { leave(); location.assign(web); }
+  }
+
+  function scheme(a, url) {
+    const q = url.searchParams;
+    if (url.origin === 'https://m.ctrip.com' && a.dataset.appUrl) {
+      const full = 'ctrip://wireless/h5?type=5&url=' + enc(url.href);
+      return a.dataset.appUrl === full ? full : '';
+    }
+    if (url.origin !== 'https://uri.amap.com') return '';
+    if (url.pathname === '/search' && q.get('keyword')) {
+      const kw = enc(q.get('keyword'));
+      return (ios ? 'iosamap' : 'androidamap') + '://poi?sourceApplication=roadbook&' +
+        (ios ? 'name=' + kw + '&' : '') + 'keywords=' + kw + '&dev=0';
+    }
+    if (url.pathname !== '/navigation' || q.get('mode') !== 'car' ||
+        q.has('via') || q.has('waypoints') || q.has('viaPoints')) return '';
+    const [lon, lat, ...names] = (q.get('to') || '').split(',');
+    if (!lon || !lat || ![lon, lat].every(n => /^-?\d+(\.\d+)?$/.test(n)) ||
+        Math.abs(Number(lon)) > 180 || Math.abs(Number(lat)) > 90) return '';
+    return (ios ? 'iosamap://path' : 'androidamap://route/plan/') +
+      '?sourceApplication=roadbook&dlat=' + enc(lat) + '&dlon=' + enc(lon) +
+      '&dname=' + enc(names.join(',') || '目的地') + '&dev=0&t=0';
+  }
+
+  document.addEventListener('click', event => {
+    const a = event.target.closest && event.target.closest('a[href]');
+    if (!a || a.hasAttribute('data-web-only') || event.defaultPrevented ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    const url = new URL(a.href);
+    const app = scheme(a, url);
+    if (!app) return;
+    event.preventDefault();
+    if (a.dataset.copyName && navigator.clipboard) {
+      try { navigator.clipboard.writeText(a.dataset.copyName).catch(() => {}); } catch (_) {}
+    }
+    const web = new URL(url.href);
+    if (web.origin === 'https://uri.amap.com') web.searchParams.set('callnative', '0');
+    launch(app, web.href);
+  });
+})();
+</script></body>
+</html>
